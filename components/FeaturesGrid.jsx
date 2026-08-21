@@ -1,0 +1,248 @@
+import React from "react";
+import Image from "next/image";
+import Invoice from "../public/images/features/InvoiceT.png";
+import Booking from "../public/images/features/BookingT.png";
+import Packages from "../public/images/features/PackagesT.png";
+import Financial from "../public/images/features/FinancialT.png";
+import {
+  FaCashRegister,
+  FaChartLine,
+  FaCreditCard,
+  FaUserShield,
+} from "react-icons/fa";
+
+const features = [
+  {
+    title: "Multi-counter billing",
+    body: "Run more than one billing counter at the same time.",
+    image: Invoice,
+    icon: <FaCashRegister className="h-5 w-5" />,
+  },
+  {
+    title: "Simple reports",
+    body: "See sales, services, and GST in a few taps.",
+    image: Financial,
+    icon: <FaChartLine className="h-5 w-5" />,
+  },
+  {
+    title: "Staff access",
+    body: "Give each staff member only the tools they need.",
+    image: Booking,
+    icon: <FaUserShield className="h-5 w-5" />,
+  },
+  {
+    title: "Easy payments",
+    body: "Take cash, UPI, or card and track pending payments.",
+    image: Packages,
+    icon: <FaCreditCard className="h-5 w-5" />,
+  },
+];
+
+export default function FeaturesGrid() {
+  return (
+    <section
+      className="
+        py-20
+        lg:py-24
+
+        2xl:py-32
+      "
+    >
+      <div
+        className="
+          shell
+
+          2xl:max-w-[1800px]
+          2xl:px-12
+        "
+      >
+        {/* ==============================
+            SECTION HEADING
+        =============================== */}
+
+        <div className="text-center">
+          <span className="eyebrow 2xl:text-sm">
+            Features
+          </span>
+
+          <h2
+            className="
+              h-section
+              mx-auto
+              mt-6
+              max-w-2xl
+              font-semibold
+
+              2xl:mt-8
+              2xl:max-w-4xl
+              2xl:text-[4.25rem]
+              2xl:leading-[1.08]
+            "
+          >
+            The small things
+            <br />
+            that save the day
+          </h2>
+
+          <p
+            className="
+              lede
+              mx-auto
+              mt-5
+              max-w-2xl
+
+              2xl:mt-7
+              2xl:max-w-3xl
+              2xl:text-lg
+              2xl:leading-relaxed
+            "
+          >
+            Details that only matter once you&apos;ve run a wash on a public
+            holiday with half the staff calling in.
+          </p>
+        </div>
+
+        {/* ==============================
+            FEATURE CARDS
+        =============================== */}
+
+        <div
+          className="
+            mt-14
+            grid
+            gap-5
+            sm:grid-cols-2
+
+            2xl:mt-20
+            2xl:gap-7
+          "
+        >
+          {features.map((f) => (
+            <article
+              key={f.title}
+              className="
+                group
+                overflow-hidden
+                rounded-[28px]
+                border
+                border-brand-wash
+                bg-brand-tint/40
+                p-6
+                transition
+                hover:bg-brand-tint
+
+                md:px-8
+
+                2xl:min-h-[430px]
+                2xl:rounded-[32px]
+                2xl:p-10
+              "
+            >
+              <div
+                className="
+                  grid
+                  gap-6
+
+                  lg:grid-cols-[1fr_220px]
+                  lg:items-start
+
+                  2xl:grid-cols-[1fr_300px]
+                  2xl:gap-10
+                "
+              >
+                {/* TEXT */}
+
+                <div>
+                  <span
+                    className="
+                      inline-flex
+                      h-11
+                      w-11
+                      items-center
+                      justify-center
+                      rounded-xl
+                      bg-white
+                      text-brand
+                      shadow-sm
+
+                      2xl:h-14
+                      2xl:w-14
+                      2xl:rounded-2xl
+                    "
+                  >
+                    <span className="2xl:scale-125">
+                      {f.icon}
+                    </span>
+                  </span>
+
+                  <h3
+                    className="
+                      mt-5
+                      text-xl
+                      font-bold
+                      text-ink
+
+                      2xl:mt-7
+                      2xl:text-[1.65rem]
+                      2xl:leading-tight
+                    "
+                  >
+                    {f.title}
+                  </h3>
+
+                  <p
+                    className="
+                      mt-3
+                      text-sm
+                      leading-6
+                      text-slate-body
+
+                      2xl:mt-4
+                      2xl:max-w-md
+                      2xl:text-base
+                      2xl:leading-7
+                    "
+                  >
+                    {f.body}
+                  </p>
+                </div>
+
+                {/* IMAGE */}
+
+                <div
+                  className="
+                    relative
+                    mx-auto
+                    aspect-square
+                    w-full
+                    max-w-[320px]
+
+                    2xl:max-w-[380px]
+                  "
+                >
+                  <Image
+                    src={f.image}
+                    alt={f.title}
+                    fill
+                    sizes="
+                      (min-width: 1536px) 380px,
+                      (min-width: 1024px) 320px,
+                      50vw
+                    "
+                    className="
+                      object-contain
+                      object-bottom
+                      transition-transform
+                      duration-300
+                      group-hover:scale-[1.02]
+                    "
+                  />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

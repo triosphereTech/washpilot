@@ -1,0 +1,315 @@
+"use client";
+
+import { useState } from "react";
+import { FaArrowRight } from "react-icons/fa6";
+
+const faqs = [
+  {
+    q: "Do I need internet to bill a customer?",
+    a: "No. You can still make bills when the internet is not working. Your bills are saved and sync when the internet comes back.",
+  },
+  {
+    q: "Can WashPilot make GST bills?",
+    a: "Yes. WashPilot can add GST to your bills and show CGST and SGST. You can also turn GST off if your business does not use it.",
+  },
+  {
+    q: "Can I manage more than one wash centre?",
+    a: "Yes. With the Advanced plan, you can manage multiple wash centres. You can see each centre separately or check all of them from one dashboard.",
+  },
+  {
+    q: "How do wash packages work?",
+    a: "You can create a package, such as 10 washes for one price. When a customer uses a wash, one wash is removed from their package. You can always see their remaining washes.",
+  },
+  {
+    q: "Can I control what my staff can see?",
+    a: "Yes. You can choose what each staff member can see and use. For example, your billing staff can make bills without seeing your business reports or bank details.",
+  },
+  {
+    q: "How do I set up WashPilot?",
+    a: "We help you add your services, prices, and customers. We also show your team how to use WashPilot. Most car washes can start using it on the same day.",
+  },
+];
+
+export default function Faq() {
+  const [open, setOpen] = useState(0);
+
+  return (
+    <section
+      id="faqs"
+      className="
+        py-20
+        lg:py-24
+
+        2xl:py-32
+      "
+    >
+      <div
+        className="
+          shell
+          grid
+          gap-12
+
+          lg:grid-cols-[0.85fr_1.15fr]
+          lg:items-start
+          lg:gap-16
+
+          2xl:max-w-[1800px]
+          2xl:grid-cols-[0.85fr_1.15fr]
+          2xl:gap-24
+          2xl:px-12
+        "
+      >
+        {/* ==============================
+            LEFT SIDE
+        =============================== */}
+
+        <div
+          className="
+            lg:sticky
+            lg:top-24
+
+            2xl:top-28
+          "
+        >
+          <span className="eyebrow 2xl:text-sm">
+            FAQs
+          </span>
+
+          <h2
+            className="
+              h-section
+              mt-6
+              font-semibold
+
+              2xl:mt-8
+              2xl:max-w-2xl
+              2xl:text-[4.25rem]
+              2xl:leading-[1.08]
+            "
+          >
+            Questions about
+            <br />
+            WashPilot
+          </h2>
+
+          <p
+            className="
+              lede
+              mt-5
+
+              2xl:mt-7
+              2xl:max-w-2xl
+              2xl:text-lg
+              2xl:leading-relaxed
+            "
+          >
+            Have a question about WashPilot? Here are some simple answers to
+            the questions we hear most often.
+          </p>
+
+          {/* ==============================
+              CONTACT CARD
+          =============================== */}
+
+          <div
+            className="
+              mt-8
+              overflow-hidden
+              rounded-2xl
+              bg-[#2C4A8A]
+              p-6
+              text-white
+
+              sm:p-7
+
+              2xl:mt-10
+              2xl:max-w-xl
+              2xl:rounded-[24px]
+              2xl:p-9
+            "
+          >
+            <h3
+              className="
+                text-lg
+                font-bold
+
+                2xl:text-2xl
+              "
+            >
+              Have more questions?
+            </h3>
+
+            <p
+              className="
+                mt-2
+                text-sm
+                leading-6
+                text-white/75
+
+                2xl:mt-3
+                2xl:text-base
+                2xl:leading-7
+              "
+            >
+              Talk to our team and we&apos;ll help you understand how
+              WashPilot can work for your car wash.
+            </p>
+
+            <a
+              href="#demo"
+              className="
+                mt-5
+                inline-flex
+                items-center
+                gap-2
+                text-sm
+                font-semibold
+                text-white
+                transition-opacity
+                hover:opacity-80
+
+                2xl:mt-7
+                2xl:text-base
+              "
+            >
+              Contact us
+              <FaArrowRight
+                size={13}
+                className="2xl:h-4 2xl:w-4"
+              />
+            </a>
+          </div>
+        </div>
+
+        {/* ==============================
+            FAQ LIST
+        =============================== */}
+
+        <div
+          className="
+            space-y-3
+
+            2xl:space-y-4
+          "
+        >
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+
+            return (
+              <div
+                key={f.q}
+                className={`
+                  rounded-xl
+                  border
+                  transition-colors
+
+                  2xl:rounded-2xl
+
+                  ${
+                    isOpen
+                      ? "border-brand/30 bg-brand-tint/50"
+                      : "border-brand-wash bg-white"
+                  }
+                `}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpen(isOpen ? -1 : i)
+                    }
+                    aria-expanded={isOpen}
+                    className="
+                      flex
+                      w-full
+                      items-start
+                      justify-between
+                      gap-4
+                      px-5
+                      py-5
+                      text-left
+
+                      focus-visible:outline
+                      focus-visible:outline-2
+                      focus-visible:outline-offset-2
+                      focus-visible:outline-brand
+
+                      sm:px-6
+
+                      2xl:gap-6
+                      2xl:px-8
+                      2xl:py-7
+                    "
+                  >
+                    <span
+                      className="
+                        text-[15px]
+                        font-semibold
+                        text-ink
+
+                        2xl:text-lg
+                      "
+                    >
+                      {f.q}
+                    </span>
+
+                    <span
+                      className={`
+                        mt-0.5
+                        shrink-0
+                        text-brand
+                        transition-transform
+                        duration-200
+
+                        2xl:mt-1
+
+                        ${isOpen ? "rotate-45" : ""}
+                      `}
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="2xl:h-6 2xl:w-6"
+                      >
+                        <path
+                          d="M12 5v14M5 12h14"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+
+                {isOpen && (
+                  <p
+                    className="
+                      px-5
+                      pb-5
+                      text-[15px]
+                      leading-relaxed
+                      text-slate-body
+
+                      sm:px-6
+
+                      2xl:px-8
+                      2xl:pb-7
+                      2xl:text-base
+                      2xl:leading-7
+                    "
+                  >
+                    {f.a}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

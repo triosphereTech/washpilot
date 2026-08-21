@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #2c4a8a;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: #ffffff;
+  color: #0f1b33;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-block rounded-full bg-brand-tint px-5 py-2 text-xs font-bold uppercase tracking-[0.18em] text-brand;
+  }
+
+  .h-section {
+    @apply font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-5xl;
+  }
+
+  .h-block {
+    @apply font-display text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-3xl lg:text-[2.35rem];
+  }
+
+  .lede {
+    @apply text-base leading-relaxed text-slate-body sm:text-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-deep hover:shadow-lg hover:shadow-brand/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-white px-7 py-3.5 text-sm font-semibold text-brand transition-all duration-200 hover:bg-brand-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand px-7 py-3 text-sm font-semibold text-brand transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+
+  .tick {
+    @apply mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-soft;
+  }
+
+  .mock-card {
+    @apply rounded-2xl border border-brand-wash bg-white shadow-[0_18px_40px_-24px_rgba(44,74,138,0.45)];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
