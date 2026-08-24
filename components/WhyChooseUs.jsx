@@ -1,3 +1,8 @@
+"use client";
+
+import { motion } from "framer-motion";
+import HeroBg from "@/public/images/HeroBg.png";
+
 const reasons = [
   {
     title: "Support when you need it",
@@ -82,16 +87,52 @@ const reasons = [
   },
 ];
 
+const headingReveal = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const itemReveal = {
+  hidden: {
+    opacity: 0,
+    y: 40,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function WhyChooseUs() {
   return (
     <section
       className="
-       bg-gradient-to-r from-[#172586] to-[#111b5f]
+        bg-cover
+        bg-center
+        bg-no-repeat
         py-20
         text-white
+
         lg:py-24
         2xl:py-32
       "
+      style={{
+        backgroundImage: `url(${HeroBg.src})`,
+      }}
     >
       <div
         className="
@@ -100,7 +141,16 @@ export default function WhyChooseUs() {
           2xl:px-12
         "
       >
-        <h2
+        {/* HEADING */}
+
+        <motion.h2
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.05,
+          }}
+          variants={headingReveal}
           className="
             text-center
             font-semibold
@@ -112,13 +162,14 @@ export default function WhyChooseUs() {
             2xl:leading-[1.08]
           "
         >
-          Why washes stay with us
-        </h2>
+          Why choose us
+        </motion.h2>
+
+        {/* REASONS */}
 
         <div
           className="
             mt-10
-
             grid
             grid-cols-2
             gap-x-5
@@ -135,11 +186,22 @@ export default function WhyChooseUs() {
             2xl:gap-16
           "
         >
-          {reasons.map((r) => (
-            <div
+          {reasons.map((r, index) => (
+            <motion.div
               key={r.title}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{
+                once: true,
+                amount: 0.05,
+              }}
+              variants={itemReveal}
+              transition={{
+                delay: index * 0.12,
+              }}
               className="
                 text-center
+
                 2xl:flex
                 2xl:flex-col
                 2xl:items-center
@@ -171,7 +233,13 @@ export default function WhyChooseUs() {
                   fill="none"
                   stroke="currentColor"
                   aria-hidden="true"
-                  className="sm:h-[34px] sm:w-[34px] 2xl:h-12 2xl:w-12"
+                  className="
+                    sm:h-[34px]
+                    sm:w-[34px]
+
+                    2xl:h-12
+                    2xl:w-12
+                  "
                 >
                   {r.icon}
                 </svg>
@@ -194,7 +262,7 @@ export default function WhyChooseUs() {
                 {r.title}
               </h3>
 
-              <p
+              {/* <p
                 className="
                   mx-auto
                   mt-2
@@ -213,8 +281,8 @@ export default function WhyChooseUs() {
                 "
               >
                 {r.body}
-              </p>
-            </div>
+              </p> */}
+            </motion.div>
           ))}
         </div>
       </div>

@@ -1,4 +1,13 @@
-import { GstMock, BookingMock, PackageMock, FinanceMock } from "./MockPanel";
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  GstMock,
+  BookingMock,
+  PackageMock,
+  FinanceMock,
+} from "./MockPanel";
 
 const spotlights = [
   {
@@ -47,103 +56,297 @@ const spotlights = [
   },
 ];
 
+const textReveal = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const pointReveal = {
+  hidden: {
+    opacity: 0,
+    x: -15,
+  },
+
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const mockReveal = {
+  hidden: {
+    opacity: 0,
+    y: 45,
+    scale: 0.97,
+  },
+
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function FeatureSpotlights() {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const toggleReadMore = (index) => {
+    setOpenIndex((current) =>
+      current === index ? null : index
+    );
+  };
+
   return (
     <div className="pb-8 2xl:pb-16">
-      {spotlights.map(({ title, body, points, Mock, flip }) => (
-        <section
-          key={title}
-          className="
-            py-14
-            lg:py-20
+      {spotlights.map(
+        ({ title, body, points, Mock, flip }, index) => {
+          const isOpen = openIndex === index;
 
-            2xl:py-28
-          "
-        >
-          <div
-            className="
-              shell grid items-center gap-10
-              lg:grid-cols-2
-              lg:gap-16
-
-              2xl:max-w-[1800px]
-              2xl:grid-cols-[0.9fr_1.1fr]
-              2xl:gap-24
-              2xl:px-12
-            "
-          >
-            {/* TEXT */}
-            <div
-              className={`
-                ${flip ? "lg:order-2" : ""}
-              `}
+          return (
+            <section
+              key={title}
+              className="
+                pt-8
+                lg:py-12
+                2xl:py-20
+              "
             >
-              <h3
+              <div
                 className="
-                  h-block
+                  shell
+                  grid
+                  items-center
+                  gap-10
 
-                  2xl:max-w-3xl
-                  2xl:text-[3.25rem]
-                  2xl:leading-[1.1]
+                  lg:grid-cols-2
+                  lg:gap-16
+
+                  2xl:max-w-[1800px]
+                  2xl:grid-cols-[0.9fr_1.1fr]
+                  2xl:gap-24
+                  2xl:px-12
                 "
               >
-                {title}
-              </h3>
+                {/* =========================================
+                    MOCKUP
+                    MOBILE: FIRST
+                    DESKTOP: ORIGINAL POSITION
+                ========================================== */}
 
-              <p
-                className="
-                  lede mt-5
+                <motion.div
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{
+                    once: true,
+                    amount: 0.05,
+                  }}
+                  variants={mockReveal}
+                  className={`
+                    order-1
 
-                  2xl:mt-7
-                  2xl:max-w-2xl
-                  2xl:text-lg
-                  2xl:leading-relaxed
-                "
-              >
-                {body}
-              </p>
+                    ${flip ? "lg:order-1" : "lg:order-2"}
 
-              <ul
-                className="
-                  mt-7 space-y-3.5
+                    2xl:flex
+                    2xl:justify-center
+                  `}
+                >
+                  <div className="w-full 2xl:max-w-[760px]">
+                    <Mock />
+                  </div>
+                </motion.div>
 
-                  2xl:mt-9
-                  2xl:space-y-5
-                "
-              >
-                {points.map((p) => (
-                  <li
-                    key={p}
+                {/* =========================================
+                    TEXT
+                    MOBILE: SECOND
+                ========================================== */}
+
+                <motion.div
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{
+                    once: true,
+                    amount: 0.05,
+                  }}
+                  variants={textReveal}
+                  className={`
+                    order-2
+                    text-left
+
+                    ${flip ? "lg:order-2" : "lg:order-1"}
+                  `}
+                >
+                  {/* HEADING */}
+
+                  <motion.h3
+                    variants={textReveal}
                     className="
-                      flex gap-3 text-[15px] text-ink
+                      h-block
+                      max-w-3xl
+                      font-normal
+                      text-left
 
-                      2xl:gap-4
-                      2xl:text-lg
+                      lg:font-semibold
+
+                      2xl:text-[3.25rem]
+                      2xl:leading-[1.1]
                     "
                   >
-                    <span className="tick 2xl:mt-1" />
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                    {title}
+                  </motion.h3>
 
-            {/* MOCKUP */}
-            <div
-              className={`
-                ${flip ? "lg:order-1" : ""}
+                  {/* DESCRIPTION */}
 
-                2xl:flex
-                2xl:justify-center
-              `}
-            >
-              <div className="w-full 2xl:max-w-[760px]">
-                <Mock />
+                  <motion.p
+                    variants={textReveal}
+                    className="
+                      lede
+                      mt-4
+                      max-w-xl
+                      text-left
+                      text-sm
+                      leading-6
+
+                      lg:mt-5
+                      lg:text-base
+
+                      2xl:mt-7
+                      2xl:max-w-2xl
+                      2xl:text-lg
+                      2xl:leading-relaxed
+                    "
+                  >
+                    {body}
+                  </motion.p>
+
+                  {/* =========================================
+                      MOBILE READ MORE
+                  ========================================== */}
+
+                  <button
+                    type="button"
+                    onClick={() => toggleReadMore(index)}
+                    className="
+                      mt-5
+                      inline-flex
+                      items-center
+                      text-sm
+                      font-semibold
+                      text-brand
+                      lg:hidden
+                    "
+                    aria-expanded={isOpen}
+                  >
+                    {isOpen ? "Read less" : "Read more"}
+
+                    <span
+                      className={`
+                        ml-1.5
+                        transition-transform
+                        duration-200
+                        ${isOpen ? "rotate-180" : ""}
+                      `}
+                    >
+                      ↓
+                    </span>
+                  </button>
+
+                  {/* =========================================
+                      POINTS
+                      MOBILE: ONLY AFTER READ MORE
+                      DESKTOP: ALWAYS VISIBLE
+                  ========================================== */}
+
+                  <motion.ul
+                    initial="hidden"
+                    animate={
+                      isOpen
+                        ? "visible"
+                        : "hidden"
+                    }
+                    variants={{
+                      hidden: {
+                        opacity: 0,
+                        height: 0,
+                        overflow: "hidden",
+                      },
+
+                      visible: {
+                        opacity: 1,
+                        height: "auto",
+                        transition: {
+                          duration: 0.35,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                      },
+                    }}
+                    className="
+                      mt-6
+                      space-y-3.5
+                      text-left
+
+                      lg:mt-7
+                      lg:h-auto
+                      lg:overflow-visible
+                      lg:opacity-100
+
+                      2xl:mt-9
+                      2xl:space-y-5
+                    "
+                  >
+                    {points.map((point) => (
+                      <motion.li
+                        key={point}
+                        variants={pointReveal}
+                        className="
+                          flex
+                          gap-3
+                          text-left
+                          text-[15px]
+                          text-ink
+
+                          2xl:gap-4
+                          2xl:text-lg
+                        "
+                      >
+                        <span
+                          className="
+                            tick
+                            shrink-0
+                            2xl:mt-1
+                          "
+                        />
+
+                        <span>
+                          {point}
+                        </span>
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                </motion.div>
               </div>
-            </div>
-          </div>
-        </section>
-      ))}
+            </section>
+          );
+        }
+      )}
     </div>
   );
 }

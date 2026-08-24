@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa6";
 
 const faqs = [
@@ -30,6 +31,36 @@ const faqs = [
   },
 ];
 
+const reveal = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const faqReveal = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function Faq() {
   const [open, setOpen] = useState(0);
 
@@ -37,10 +68,10 @@ export default function Faq() {
     <section
       id="faqs"
       className="
-        py-20
-        lg:py-24
+        py-10
+        lg:py-18
 
-        2xl:py-32
+        2xl:py-26
       "
     >
       <div
@@ -63,7 +94,14 @@ export default function Faq() {
             LEFT SIDE
         =============================== */}
 
-        <div
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.05,
+          }}
+          variants={reveal}
           className="
             lg:sticky
             lg:top-24
@@ -113,6 +151,7 @@ export default function Faq() {
 
           <div
             className="
+            hidden lg:block
               mt-8
               overflow-hidden
               rounded-2xl
@@ -179,13 +218,20 @@ export default function Faq() {
               />
             </a>
           </div>
-        </div>
+        </motion.div>
 
         {/* ==============================
             FAQ LIST
         =============================== */}
 
-        <div
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.05,
+          }}
+          variants={reveal}
           className="
             space-y-3
 
@@ -196,8 +242,9 @@ export default function Faq() {
             const isOpen = open === i;
 
             return (
-              <div
+              <motion.div
                 key={f.q}
+                variants={faqReveal}
                 className={`
                   rounded-xl
                   border
@@ -305,10 +352,10 @@ export default function Faq() {
                     {f.a}
                   </p>
                 )}
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

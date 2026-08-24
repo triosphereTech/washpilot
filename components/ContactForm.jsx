@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
+import HeroBg from "@/public/images/HeroBg.png";
 
 const empty = {
   name: "",
@@ -9,6 +11,22 @@ const empty = {
   phone: "",
   city: "",
   business: "",
+};
+
+const reveal = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
 };
 
 export default function ContactForm() {
@@ -91,7 +109,7 @@ export default function ContactForm() {
       id="demo"
       className="
         relative
-        pt-20
+        pt-8
 
         lg:pt-24
 
@@ -99,16 +117,22 @@ export default function ContactForm() {
       "
     >
       {/* Navy background behind lower part */}
-      <div
-        className="
-          absolute
-          inset-x-0
-          bottom-0
-          top-1/2
-          bg-gradient-to-r from-[#172586] to-[#111b5f]
-        "
-        aria-hidden="true"
-      />
+     {/* Hero background behind lower part */}
+<div
+  className="
+    absolute
+    inset-x-0
+    bottom-0
+    top-[500px]
+    bg-cover
+    bg-center
+    bg-no-repeat
+  "
+  style={{
+    backgroundImage: `url(${HeroBg.src})`,
+  }}
+  aria-hidden="true"
+/>
 
       <div
         className="
@@ -119,7 +143,14 @@ export default function ContactForm() {
           2xl:px-12
         "
       >
-        <div
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.05,
+          }}
+          variants={reveal}
           className="
             grid
             gap-10
@@ -146,7 +177,8 @@ export default function ContactForm() {
             <h2
               className="
                 h-section
-
+text-center lg:text-left
+font-semibold
                 2xl:max-w-2xl
                 2xl:text-[4.25rem]
                 2xl:leading-[1.08]
@@ -162,7 +194,7 @@ export default function ContactForm() {
                 lede
                 mt-5
                 max-w-md
-
+                text-center lg:text-left
                 2xl:mt-7
                 2xl:max-w-xl
                 2xl:text-lg
@@ -173,7 +205,7 @@ export default function ContactForm() {
               and packages during the call — bring your current price list.
             </p>
 
-            <ul
+            {/* <ul
               className="
                 mt-8
                 space-y-3
@@ -203,7 +235,7 @@ export default function ContactForm() {
                   <span>{t}</span>
                 </li>
               ))}
-            </ul>
+            </ul> */}
           </div>
 
           {/* =========================================
@@ -386,91 +418,111 @@ export default function ContactForm() {
 
                 {/* PHONE + CITY */}
 
-                <div
-                  className="
-                    grid
-                    gap-5
+          {/* PHONE + CITY */}
 
-                    sm:grid-cols-2
+<div
+  className="
+    grid
+    gap-5
 
-                    2xl:gap-7
-                  "
-                >
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="
-                        block
-                        text-sm
-                        font-medium
-                        text-ink
+    sm:grid-cols-2
 
-                        2xl:text-base
-                      "
-                    >
-                      Phone number <span className="text-rose-600">*</span>
-                    </label>
+    2xl:gap-7
+  "
+>
+  <div className="min-w-0">
+    <label
+      htmlFor="phone"
+      className="
+        block
+        text-sm
+        font-medium
+        text-ink
 
-                    <div className="mt-2 flex gap-2">
-                      <select
-                        aria-label="Country code"
-                        value={values.code}
-                        onChange={update("code")}
-                        className={`${field} w-28 shrink-0 2xl:w-36`}
-                      >
-                        <option value="+91">India (+91)</option>
-                        <option value="+971">UAE (+971)</option>
-                        <option value="+44">UK (+44)</option>
-                        <option value="+1">US (+1)</option>
-                      </select>
+        2xl:text-base
+      "
+    >
+      Phone number <span className="text-rose-600">*</span>
+    </label>
 
-                      <input
-                        id="phone"
-                        inputMode="tel"
-                        value={values.phone}
-                        onChange={update("phone")}
-                        className={field}
-                        placeholder="98765 43210"
-                      />
-                    </div>
+    <div
+      className="
+        mt-2
+        grid
+        grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)]
+        gap-2
 
-                    {errors.phone && (
-                      <p className="mt-1.5 text-xs text-rose-600 2xl:text-sm">
-                        {errors.phone}
-                      </p>
-                    )}
-                  </div>
+        2xl:grid-cols-[minmax(0,9rem)_minmax(0,1fr)]
+      "
+    >
+      <select
+        aria-label="Country code"
+        value={values.code}
+        onChange={update("code")}
+        className={`
+          ${field}
+          min-w-0
+          px-3
+          2xl:px-4
+        `}
+      >
+        <option value="+91">India (+91)</option>
+        <option value="+971">UAE (+971)</option>
+        <option value="+44">UK (+44)</option>
+        <option value="+1">US (+1)</option>
+      </select>
 
-                  <div>
-                    <label
-                      htmlFor="city"
-                      className="
-                        block
-                        text-sm
-                        font-medium
-                        text-ink
+      <input
+        id="phone"
+        type="tel"
+        inputMode="tel"
+        value={values.phone}
+        onChange={update("phone")}
+        className={`
+          ${field}
+          min-w-0
+        `}
+        placeholder="98765 43210"
+      />
+    </div>
 
-                        2xl:text-base
-                      "
-                    >
-                      City <span className="text-rose-600">*</span>
-                    </label>
+    {errors.phone && (
+      <p className="mt-1.5 text-xs text-rose-600 2xl:text-sm">
+        {errors.phone}
+      </p>
+    )}
+  </div>
 
-                    <input
-                      id="city"
-                      value={values.city}
-                      onChange={update("city")}
-                      className={`${field} mt-2`}
-                      placeholder="Ahmedabad"
-                    />
+  <div className="min-w-0">
+    <label
+      htmlFor="city"
+      className="
+        block
+        text-sm
+        font-medium
+        text-ink
 
-                    {errors.city && (
-                      <p className="mt-1.5 text-xs text-rose-600 2xl:text-sm">
-                        {errors.city}
-                      </p>
-                    )}
-                  </div>
-                </div>
+        2xl:text-base
+      "
+    >
+      City <span className="text-rose-600">*</span>
+    </label>
+
+    <input
+      id="city"
+      value={values.city}
+      onChange={update("city")}
+      className={`${field} mt-2`}
+      placeholder="Ahmedabad"
+    />
+
+    {errors.city && (
+      <p className="mt-1.5 text-xs text-rose-600 2xl:text-sm">
+        {errors.city}
+      </p>
+    )}
+  </div>
+</div>
 
                 {/* BUSINESS */}
 
@@ -558,7 +610,7 @@ export default function ContactForm() {
               </div>
             )}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

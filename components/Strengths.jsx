@@ -1,3 +1,31 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+const container = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const item = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function Strengths() {
   return (
     <section
@@ -5,11 +33,17 @@ export default function Strengths() {
       className="
         pt-16
         lg:pt-24
-
         2xl:pt-32
       "
     >
-      <div
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{
+          once: true,
+          amount: 0.05,
+        }}
         className="
           shell text-center
 
@@ -17,13 +51,19 @@ export default function Strengths() {
           2xl:px-12
         "
       >
-        <span className="eyebrow 2xl:text-sm">
+        {/* Eyebrow */}
+        <motion.span
+          variants={item}
+          className="eyebrow 2xl:text-sm"
+        >
           Strengths
-        </span>
+        </motion.span>
 
-        <h2
+        {/* Heading */}
+        <motion.h2
+          variants={item}
           className="
-            h-section mx-auto mt-6 max-w-3xl
+            h-section font-semibold mx-auto mt-6 max-w-3xl
 
             2xl:mt-8
             2xl:max-w-5xl
@@ -33,22 +73,24 @@ export default function Strengths() {
         >
           Tidy up the counter,
           <br className="hidden sm:block" /> grow the bays
-        </h2>
+        </motion.h2>
 
-        <p
+        {/* Description */}
+        <motion.p
+          variants={item}
           className="
             lede mx-auto mt-5 max-w-2xl
 
             2xl:mt-7
             2xl:max-w-3xl
+            text-sm
             2xl:text-lg
             2xl:leading-relaxed
           "
         >
-          Everything a wash needs on a busy Sunday — bookings, staff,
-          payments, GST — in one app your team can learn in an afternoon.
-        </p>
-      </div>
+          Everything a wash needs on a busy Sunday
+        </motion.p>
+      </motion.div>
     </section>
   );
 }

@@ -1,9 +1,16 @@
+"use client";
+
 import Logo from "./Logo";
+import HeroBg from "@/public/images/HeroBg.png";
 import {
   FaLinkedinIn,
   FaInstagram,
   FaYoutube,
   FaFacebookF,
+  FaPhone,
+  FaEnvelope,
+  FaLocationDot,
+  FaChevronUp,
 } from "react-icons/fa6";
 
 const socials = [
@@ -31,24 +38,41 @@ const socials = [
 
 const legal = [
   "Privacy",
-  "Terms",
   "Compliance",
-  "Cancellation & refund",
+  "Terms",
+  "Cancellation & Refund",
+  "Escalation Matrix",
   "Security",
 ];
 
 export default function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <footer
       className="
-        bg-gradient-to-r from-[#172586] to-[#111b5f]
-        pb-8
-        pt-16
+        relative
+        overflow-hidden
+
+        bg-cover
+        bg-center
+        bg-no-repeat
+        py-6
         text-white
 
-        2xl:pb-12
-        2xl:pt-24
+        sm:py-7
+
+
+        2xl:py-8
       "
+      style={{
+        backgroundImage: `url(${HeroBg.src})`,
+      }}
     >
       <div
         className="
@@ -59,55 +83,48 @@ export default function Footer() {
         "
       >
         {/* =========================================
-            TOP FOOTER
+            MAIN FOOTER CONTENT
         ========================================== */}
 
         <div
           className="
-            grid
-            gap-10
-            border-b
-            border-white/15
-            pb-10
+            flex
+            flex-col
+            items-center
 
-            lg:grid-cols-3
-            lg:items-start
+            lg:grid
+            lg:grid-cols-[1fr_1.2fr_1fr]
+            lg:items-center
+            lg:gap-8
 
-            2xl:gap-20
-            2xl:pb-16
+            2xl:gap-12
           "
         >
-          {/* BRAND */}
-
-          <div>
-            <div className="2xl:scale-[1.15] 2xl:origin-left">
-              <Logo tone="light" size="lg" />
-            </div>
-
-            <p
-              className="
-                mt-5
-                max-w-xs
-                text-sm
-                leading-relaxed
-                text-white/65
-
-                2xl:mt-7
-                2xl:max-w-md
-                2xl:text-base
-                2xl:leading-7
-              "
-            >
-              Booking, billing and accounts for car wash and detailing
-              businesses.
-            </p>
-          </div>
-
-          {/* CONTACT */}
+          {/* =========================================
+              LOGO
+          ========================================== */}
 
           <div
             className="
-              lg:text-center
+              flex
+              justify-center
+
+              lg:justify-start
+            "
+          >
+            <Logo tone="light" size="lg" />
+          </div>
+
+          {/* =========================================
+              CONTACT
+          ========================================== */}
+
+          <div
+            className="
+              mt-5
+              text-center
+
+              lg:mt-0
             "
           >
             <p
@@ -115,66 +132,126 @@ export default function Footer() {
                 text-sm
                 font-semibold
 
-                2xl:text-lg
+                2xl:text-base
               "
             >
-              Talk to us
+              Connect with us:
             </p>
 
             <div
               className="
                 mt-3
-                space-y-2
-                text-sm
-                text-white/75
+                flex
+                items-center
+                justify-center
+                gap-4
+                whitespace-nowrap
+                text-xs
 
-                2xl:mt-5
-                2xl:space-y-3
-                2xl:text-base
+                sm:gap-5
+
+                2xl:mt-2
+                2xl:gap-5
+                2xl:text-sm
               "
             >
-              <p>
-                <a
-                  href="tel:+919227980766"
-                  className="transition-colors hover:text-white"
-                >
-                  +91 92279 80766
-                </a>
-              </p>
+              {/* PHONE */}
 
-              <p>
-                <a
-                  href="mailto:hello@washpilot.com"
-                  className="transition-colors hover:text-white"
-                >
-                  hello@washpilot.com
-                </a>
-              </p>
+              <a
+                href="tel:+919227980766"
+                className="
+                  inline-flex
+                  items-center
+                  gap-1.5
+                  underline
+                  underline-offset-2
+                  transition-opacity
+                  hover:opacity-70
+                "
+              >
+                <FaPhone className="h-3 w-3 shrink-0" />
+
+                <span>
+                  (+91) 92279 80766
+                </span>
+              </a>
+
+              {/* EMAIL */}
+
+              <a
+                href="mailto:getinvoice@petpooja.com"
+                className="
+                  inline-flex
+                  items-center
+                  gap-1.5
+                  underline
+                  underline-offset-2
+                  transition-opacity
+                  hover:opacity-70
+                "
+              >
+                <FaEnvelope className="h-3 w-3 shrink-0" />
+
+                <span>
+                  getinvoice@petpooja.com
+                </span>
+              </a>
             </div>
           </div>
 
-          {/* ADDRESS */}
+          {/* =========================================
+              ADDRESS
+          ========================================== */}
 
           <address
             className="
-              text-sm
+              mt-5
+              flex
+              items-start
+              justify-center
+              gap-1.5
+              text-center
+              text-xs
               not-italic
-              leading-relaxed
-              text-white/75
+              leading-5
 
-              lg:text-right
+              lg:mt-0
+              lg:justify-end
+              lg:text-left
 
-              2xl:text-base
-              2xl:leading-7
+              2xl:text-sm
+              2xl:leading-6
             "
           >
-            3rd Floor, Tower-A,
-            <br />
-            Nehrunagar, Ambawadi,
-            <br />
-            Ahmedabad, Gujarat — 380015
+            <FaLocationDot
+              className="
+                mt-0.5
+                h-3.5
+                w-3.5
+                shrink-0
+              "
+            />
+
+            <span>
+              3rd Floor, Tower-A, Gopal Palace, Nehrunagar, Ambawadi,
+              Ahmedabad, Gujarat — 380015
+            </span>
           </address>
         </div>
+
+        {/* =========================================
+            DIVIDER
+        ========================================== */}
+
+        <div
+          className="
+            mt-5
+            border-t
+            border-white/15
+
+            2xl:mt-5
+          "
+        />
 
         {/* =========================================
             SOCIAL ICONS
@@ -184,11 +261,13 @@ export default function Footer() {
           className="
             flex
             justify-center
-            gap-4
-            py-8
+            gap-7
+            py-5
 
-            2xl:gap-5
-            2xl:py-12
+            sm:gap-8
+
+            2xl:gap-4
+            2xl:py-4
           "
         >
           {socials.map((s) => {
@@ -201,22 +280,21 @@ export default function Footer() {
                 aria-label={s.label}
                 className="
                   flex
-                  h-11
-                  w-11
+                  h-12
+                  w-12
                   items-center
                   justify-center
                   rounded-full
                   border
-                  border-white/25
-                  text-white/80
+                  border-white
+                  text-white
                   transition-all
                   duration-200
-                  hover:border-white
-                  hover:bg-white/10
-                  hover:text-white
+                  hover:bg-white
+                  hover:text-[#172586]
 
-                  2xl:h-14
-                  2xl:w-14
+                  2xl:h-12
+                  2xl:w-12
                 "
               >
                 <Icon
@@ -224,8 +302,8 @@ export default function Footer() {
                     h-4
                     w-4
 
-                    2xl:h-5
-                    2xl:w-5
+                    2xl:h-4
+                    2xl:w-4
                   "
                 />
               </a>
@@ -234,56 +312,107 @@ export default function Footer() {
         </div>
 
         {/* =========================================
+            DIVIDER
+        ========================================== */}
+
+        <div className="border-t border-white/15" />
+
+        {/* =========================================
             COPYRIGHT + LEGAL
         ========================================== */}
 
         <div
           className="
-            flex
-            flex-col
-            items-center
-            gap-3
-            border-t
-            border-white/15
-            pt-6
-            text-xs
-            text-white/55
+            px-8
+            pt-4
+            text-center
+            text-[11px]
+            leading-5
+            text-white
 
-            sm:flex-row
-            sm:justify-between
+            sm:px-4
+            sm:leading-6
 
-            2xl:pt-8
-            2xl:text-sm
+            lg:flex
+            lg:flex-wrap
+            lg:items-center
+            lg:justify-center
+            lg:gap-2
+
+            2xl:px-0
+            2xl:pt-3
+            2xl:text-xs
           "
         >
-          <p>
-            © {new Date().getFullYear()} WashPilot. All rights reserved.
+          <p className="inline">
+            COPYRIGHT © {new Date().getFullYear()} — WashPilot
           </p>
 
-          <ul
-            className="
-              flex
-              flex-wrap
-              justify-center
-              gap-x-5
-              gap-y-2
+          <span className="hidden lg:inline">
+            •
+          </span>
 
-              2xl:gap-x-8
-            "
-          >
-            {legal.map((l) => (
-              <li key={l}>
+          <span className="inline">
+            {legal.map((item, index) => (
+              <span key={item}>
+                {index > 0 && (
+                  <span className="mx-1.5 text-white/60">
+                    •
+                  </span>
+                )}
+
                 <a
                   href="#"
-                  className="transition-colors hover:text-white"
+                  className="
+                    transition-opacity
+                    hover:opacity-70
+                  "
                 >
-                  {l}
+                  {item}
                 </a>
-              </li>
+              </span>
             ))}
-          </ul>
+          </span>
         </div>
       </div>
+
+      {/* =========================================
+          BACK TO TOP
+      ========================================== */}
+
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Back to top"
+        className="
+          absolute
+          bottom-5
+          right-5
+          flex
+          h-12
+          w-12
+          items-center
+          justify-center
+          rounded-lg
+          bg-white
+          text-slate-600
+          shadow-sm
+          transition-all
+          duration-200
+          hover:-translate-y-1
+          hover:bg-slate-100
+
+          sm:bottom-6
+          sm:right-6
+
+          2xl:bottom-6
+          2xl:right-6
+          2xl:h-12
+          2xl:w-12
+        "
+      >
+        <FaChevronUp className="h-4 w-4" />
+      </button>
     </footer>
   );
 }

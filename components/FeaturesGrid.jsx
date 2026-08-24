@@ -1,9 +1,14 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
+
 import Invoice from "../public/images/features/InvoiceT.png";
 import Booking from "../public/images/features/BookingT.png";
 import Packages from "../public/images/features/PackagesT.png";
 import Financial from "../public/images/features/FinancialT.png";
+
 import {
   FaCashRegister,
   FaChartLine,
@@ -38,6 +43,36 @@ const features = [
   },
 ];
 
+const headingReveal = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const cardReveal = {
+  hidden: {
+    opacity: 0,
+    y: 45,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export default function FeaturesGrid() {
   return (
     <section
@@ -60,12 +95,22 @@ export default function FeaturesGrid() {
             SECTION HEADING
         =============================== */}
 
-        <div className="text-center">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.05,
+          }}
+          variants={headingReveal}
+          className="text-center"
+        >
           <span className="eyebrow 2xl:text-sm">
             Features
           </span>
 
-          <h2
+          <motion.h2
+            variants={headingReveal}
             className="
               h-section
               mx-auto
@@ -82,9 +127,10 @@ export default function FeaturesGrid() {
             The small things
             <br />
             that save the day
-          </h2>
+          </motion.h2>
 
-          <p
+          <motion.p
+            variants={headingReveal}
             className="
               lede
               mx-auto
@@ -99,8 +145,8 @@ export default function FeaturesGrid() {
           >
             Details that only matter once you&apos;ve run a wash on a public
             holiday with half the staff calling in.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         {/* ==============================
             FEATURE CARDS
@@ -117,9 +163,19 @@ export default function FeaturesGrid() {
             2xl:gap-7
           "
         >
-          {features.map((f) => (
-            <article
+          {features.map((f, index) => (
+            <motion.article
               key={f.title}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{
+                once: true,
+                amount: 0.05,
+              }}
+              variants={cardReveal}
+              transition={{
+                delay: index * 0.12,
+              }}
               className="
                 group
                 overflow-hidden
@@ -152,10 +208,10 @@ export default function FeaturesGrid() {
               >
                 {/* TEXT */}
 
-                <div>
+             <div className="text-center lg:text-left">
                   <span
                     className="
-                      inline-flex
+                    hidden lg:inline-flex
                       h-11
                       w-11
                       items-center
@@ -177,7 +233,7 @@ export default function FeaturesGrid() {
 
                   <h3
                     className="
-                      mt-5
+                     
                       text-xl
                       font-bold
                       text-ink
@@ -239,7 +295,7 @@ export default function FeaturesGrid() {
                   />
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import {
   FaCar,
@@ -14,6 +15,8 @@ import {
   FaBuilding,
   FaNetworkWired,
 } from "react-icons/fa6";
+
+import HeroBg from "@/public/images/HeroBg.png";
 
 const groups = [
   [
@@ -36,6 +39,10 @@ const groups = [
   ],
 ];
 
+/* --------------------------------
+   CARD
+--------------------------------- */
+
 function Card({ item }) {
   const Icon = item.icon;
 
@@ -44,10 +51,11 @@ function Card({ item }) {
       className="
         flex h-28 w-40 shrink-0
         flex-col items-center justify-center
-        gap-2 rounded-2xl
-        bg-white/[0.07]
-        px-3 text-center
-        ring-1 ring-inset ring-white/10
+        gap-2
+        rounded-2xl
+        bg-white/[0.08]
+        px-3
+        text-center
 
         2xl:h-32
         2xl:w-48
@@ -59,7 +67,16 @@ function Card({ item }) {
         aria-hidden="true"
       />
 
-      <span className="text-sm font-semibold leading-snug text-white 2xl:text-base">
+      <span
+        className="
+          text-sm
+          font-semibold
+          leading-snug
+          text-white
+
+          2xl:text-base
+        "
+      >
         {item.label}
       </span>
     </div>
@@ -74,18 +91,36 @@ function Column({ items, delay }) {
   const doubled = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="h-[420px] overflow-hidden 2xl:h-[500px]">
-      <div
-        className="flex flex-col gap-4 animate-marquee 2xl:gap-5"
-        style={{
-          animationDelay: delay,
-          animationDuration: "26s",
+    <div
+      className="
+        h-[420px]
+        overflow-hidden
+
+        2xl:h-[500px]
+      "
+    >
+      <motion.div
+        className="
+          flex
+          flex-col
+          gap-4
+
+          2xl:gap-5
+        "
+        animate={{
+          y: ["0%", "-50%"],
+        }}
+        transition={{
+          duration: 26,
+          delay,
+          repeat: Infinity,
+          ease: "linear",
         }}
       >
         {doubled.map((item, i) => (
           <Card key={`${item.label}-${i}`} item={item} />
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -99,43 +134,100 @@ function MobileRow({ items, reverse = false }) {
 
   return (
     <div className="w-full overflow-hidden">
-      <div
-        className={`
-          flex w-max gap-3
-          ${reverse ? "animate-marquee-left" : "animate-marquee-right"}
-        `}
+      <motion.div
+        className="
+          flex
+          w-max
+          gap-3
+        "
+        animate={{
+          x: reverse ? ["-50%", "0%"] : ["0%", "-50%"],
+        }}
+        transition={{
+          duration: 24,
+          repeat: Infinity,
+          ease: "linear",
+        }}
       >
         {doubled.map((item, i) => (
           <Card key={`${item.label}-${i}`} item={item} />
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }
 
+/* --------------------------------
+   REVEAL ANIMATION
+--------------------------------- */
+
+const reveal = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+  },
+
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const cardsReveal = {
+  hidden: {
+    opacity: 0,
+    scale: 0.97,
+    y: 30,
+  },
+
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+      delay: 0.15,
+    },
+  },
+};
+
+/* --------------------------------
+   INDUSTRIES
+--------------------------------- */
+
 export default function Industries() {
   return (
-    <section
-      id="industries"
-      className="
-        overflow-hidden
-        bg-gradient-to-tl
-        from-brand
-        via-[#292bbb]
-        to-[#0e0c85]
-        py-20
-        text-white
-
-        lg:py-24
-
-        2xl:py-32
-      "
-    >
+  <section
+  id="industries"
+  className="
+    flex
+    min-h-[600px]
+    lg:min-h-[430px]
+    items-center
+    overflow-hidden
+    bg-cover
+    bg-center
+    bg-no-repeat
+    text-white
+  "
+  style={{
+    backgroundImage: `url(${HeroBg.src})`,
+  }}
+>
       <div
         className="
-          shell grid items-center gap-12
+          shell
+          grid
+          items-center
+          gap-12
 
           lg:grid-cols-[0.9fr_1.1fr]
+          lg:gap-16
 
           2xl:max-w-[1800px]
           2xl:gap-20
@@ -146,14 +238,32 @@ export default function Industries() {
             CONTENT
         --------------------------------- */}
 
-        <div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.05,
+          }}
+          variants={reveal}
+          className="
+            flex
+            flex-col
+            items-center
+            text-center
+          "
+        >
           <span
             className="
-              inline-block rounded-full
+              inline-block
+              rounded-full
               bg-white/10
-              px-5 py-2
-              text-xs font-bold
-              uppercase tracking-[0.18em]
+              px-5
+              py-2
+              text-xs
+              font-bold
+              uppercase
+              tracking-[0.18em]
 
               2xl:px-6
               2xl:py-2.5
@@ -163,14 +273,20 @@ export default function Industries() {
             Who it&apos;s for
           </span>
 
-          <h2
+          <motion.h2
+            variants={reveal}
             className="
               mt-6
+              max-w-2xl
               font-display
-              text-3xl font-semibold
+              text-3xl
+              font-semibold
+
               sm:text-4xl
+
               lg:text-[2.9rem]
 
+              2xl:max-w-4xl
               2xl:text-[4.25rem]
               2xl:leading-[1.08]
             "
@@ -180,12 +296,13 @@ export default function Industries() {
             <span className="mt-3 block">
               kind of car wash
             </span>
-          </h2>
+          </motion.h2>
 
-          <p
+          {/* <motion.p
+            variants={reveal}
             className="
               mt-5
-              max-w-md
+              max-w-xl
               text-base
               leading-relaxed
               text-white/75
@@ -197,16 +314,20 @@ export default function Industries() {
           >
             Whether you run one car wash or many, WashPilot helps you manage
             bookings, customers, services, and daily work in one simple place.
-          </p>
+          </motion.p> */}
 
-          <a
+          <motion.a
+            variants={reveal}
             href="#demo"
             className="
               btn-ghost
               mt-9
-              flex w-fit
-              items-center gap-2
-              px-7 py-3
+              flex
+              w-fit
+              items-center
+              gap-2
+              px-7
+              py-3
               text-lg
 
               2xl:mt-10
@@ -217,68 +338,51 @@ export default function Industries() {
           >
             Book A Free Demo
             <FaArrowRight />
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
 
         {/* --------------------------------
             MOBILE MOVING CARDS
             BELOW LG ONLY
         --------------------------------- */}
 
-        <div
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.05,
+          }}
+          variants={cardsReveal}
           className="
-            relative
-            -mx-5
             block
+            w-full
             overflow-hidden
             space-y-3
-
-            sm:-mx-6
 
             lg:hidden
           "
           aria-hidden="true"
         >
-          {/* Row 1 → right */}
+          {/* Row 1 */}
           <MobileRow items={groups[0]} />
 
-          {/* Row 2 → left */}
+          {/* Row 2 */}
           <MobileRow items={groups[1]} reverse />
-
-          {/* LEFT FADE */}
-          <div
-            className="
-              pointer-events-none
-              absolute inset-y-0 left-0
-              z-10 w-16
-
-              bg-gradient-to-r
-              from-[#2324af]
-              via-[#17178f]/80
-              to-transparent
-            "
-          />
-
-          {/* RIGHT FADE */}
-          <div
-            className="
-              pointer-events-none
-              absolute inset-y-0 right-0
-              z-10 w-16
-
-              bg-gradient-to-l
-              from-[#2b3aa4]
-              via-[#2525b0]/80
-              to-transparent
-            "
-          />
-        </div>
+        </motion.div>
 
         {/* --------------------------------
             DESKTOP MOVING CARDS
         --------------------------------- */}
 
-        <div
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{
+            once: true,
+            amount: 0.05,
+          }}
+          variants={cardsReveal}
           className="
             relative
             hidden
@@ -295,51 +399,21 @@ export default function Industries() {
         >
           <Column
             items={groups[0]}
-            delay="0s"
+            delay={0}
           />
 
           <Column
             items={groups[1]}
-            delay="-9s"
+            delay={-9}
           />
 
           <div className="hidden sm:block">
             <Column
               items={groups[2]}
-              delay="-18s"
+              delay={-18}
             />
           </div>
-
-          {/* TOP FADE */}
-          <div
-            className="
-              pointer-events-none
-              absolute inset-x-0 top-0
-              h-24
-
-              bg-gradient-to-b
-              from-[#0e0c85]
-              to-transparent
-
-              2xl:h-32
-            "
-          />
-
-          {/* BOTTOM FADE */}
-          <div
-            className="
-              pointer-events-none
-              absolute inset-x-0 bottom-0
-              h-24
-
-              bg-gradient-to-t
-              from-brand
-              to-transparent
-
-              2xl:h-32
-            "
-          />
-        </div>
+        </motion.div>
 
         {/* --------------------------------
             ACCESSIBLE CONTENT
@@ -351,47 +425,6 @@ export default function Industries() {
           ))}
         </ul>
       </div>
-
-      {/* --------------------------------
-          MOBILE ANIMATION
-      --------------------------------- */}
-
-      <style jsx>{`
-        @keyframes marqueeRight {
-          from {
-            transform: translateX(-50%);
-          }
-
-          to {
-            transform: translateX(0);
-          }
-        }
-
-        @keyframes marqueeLeft {
-          from {
-            transform: translateX(0);
-          }
-
-          to {
-            transform: translateX(-50%);
-          }
-        }
-
-        .animate-marquee-right {
-          animation: marqueeRight 24s linear infinite;
-        }
-
-        .animate-marquee-left {
-          animation: marqueeLeft 24s linear infinite;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .animate-marquee-right,
-          .animate-marquee-left {
-            animation: none;
-          }
-        }
-      `}</style>
     </section>
   );
 }
