@@ -172,7 +172,7 @@ export default function Footer() {
                 <FaPhone className="h-3 w-3 shrink-0" />
 
                 <span>
-                  (+91) 92279 80766
+                  +91 83203 - 33166
                 </span>
               </a>
 
@@ -193,7 +193,7 @@ export default function Footer() {
                 <FaEnvelope className="h-3 w-3 shrink-0" />
 
                 <span>
-                  getinvoice@petpooja.com
+                  info@triospheretech.com
                 </span>
               </a>
             </div>
@@ -233,8 +233,7 @@ export default function Footer() {
             />
 
             <span>
-              3rd Floor, Tower-A, Gopal Palace, Nehrunagar, Ambawadi,
-              Ahmedabad, Gujarat — 380015
+              Ahmedabad, Gujarat - 380009
             </span>
           </address>
         </div>

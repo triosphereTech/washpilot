@@ -56,6 +56,10 @@ const spotlights = [
   },
 ];
 
+/* =========================================
+   TEXT REVEAL
+========================================= */
+
 const textReveal = {
   hidden: {
     opacity: 0,
@@ -71,6 +75,10 @@ const textReveal = {
     },
   },
 };
+
+/* =========================================
+   POINT REVEAL
+========================================= */
 
 const pointReveal = {
   hidden: {
@@ -88,6 +96,10 @@ const pointReveal = {
   },
 };
 
+/* =========================================
+   MOCKUP REVEAL
+========================================= */
+
 const mockReveal = {
   hidden: {
     opacity: 0,
@@ -99,9 +111,25 @@ const mockReveal = {
     opacity: 1,
     y: 0,
     scale: 1,
+
     transition: {
       duration: 0.9,
       ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+/* =========================================
+   POINT LIST REVEAL
+========================================= */
+
+const pointsContainer = {
+  hidden: {},
+
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.15,
     },
   },
 };
@@ -194,15 +222,17 @@ export default function FeatureSpotlights() {
                     ${flip ? "lg:order-2" : "lg:order-1"}
                   `}
                 >
-                  {/* HEADING */}
+                  {/* =========================================
+                      HEADING
+                  ========================================== */}
 
                   <motion.h3
                     variants={textReveal}
                     className="
                       h-block
                       max-w-3xl
-                      font-normal
                       text-left
+                      font-normal
 
                       lg:font-semibold
 
@@ -213,7 +243,9 @@ export default function FeatureSpotlights() {
                     {title}
                   </motion.h3>
 
-                  {/* DESCRIPTION */}
+                  {/* =========================================
+                      DESCRIPTION
+                  ========================================== */}
 
                   <motion.p
                     variants={textReveal}
@@ -251,6 +283,7 @@ export default function FeatureSpotlights() {
                       text-sm
                       font-semibold
                       text-brand
+
                       lg:hidden
                     "
                     aria-expanded={isOpen}
@@ -262,6 +295,7 @@ export default function FeatureSpotlights() {
                         ml-1.5
                         transition-transform
                         duration-200
+
                         ${isOpen ? "rotate-180" : ""}
                       `}
                     >
@@ -270,43 +304,96 @@ export default function FeatureSpotlights() {
                   </button>
 
                   {/* =========================================
-                      POINTS
-                      MOBILE: ONLY AFTER READ MORE
-                      DESKTOP: ALWAYS VISIBLE
+                      MOBILE POINTS
+                      ONLY AFTER READ MORE
                   ========================================== */}
 
                   <motion.ul
-                    initial="hidden"
+                    initial={false}
                     animate={
                       isOpen
-                        ? "visible"
-                        : "hidden"
+                        ? {
+                            opacity: 1,
+                            height: "auto",
+                          }
+                        : {
+                            opacity: 0,
+                            height: 0,
+                          }
                     }
-                    variants={{
-                      hidden: {
-                        opacity: 0,
-                        height: 0,
-                        overflow: "hidden",
-                      },
-
-                      visible: {
-                        opacity: 1,
-                        height: "auto",
-                        transition: {
-                          duration: 0.35,
-                          ease: [0.22, 1, 0.36, 1],
-                        },
-                      },
+                    transition={{
+                      duration: 0.35,
+                      ease: [0.22, 1, 0.36, 1],
                     }}
                     className="
                       mt-6
                       space-y-3.5
+                      overflow-hidden
                       text-left
 
-                      lg:mt-7
-                      lg:h-auto
-                      lg:overflow-visible
-                      lg:opacity-100
+                      lg:hidden
+                    "
+                  >
+                    {points.map((point) => (
+                      <motion.li
+                        key={point}
+                        initial={{
+                          opacity: 0,
+                          x: -15,
+                        }}
+                        animate={
+                          isOpen
+                            ? {
+                                opacity: 1,
+                                x: 0,
+                              }
+                            : {
+                                opacity: 0,
+                                x: -15,
+                              }
+                        }
+                        transition={{
+                          duration: 0.45,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="
+                          flex
+                          gap-3
+                          text-left
+                          text-[15px]
+                          text-ink
+                        "
+                      >
+                        <span className="tick shrink-0" />
+
+                        <span>
+                          {point}
+                        </span>
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+
+                  {/* =========================================
+                      DESKTOP / LARGE SCREEN POINTS
+                      ALWAYS VISIBLE
+                      REVEAL WHEN COMPONENT ARRIVES
+                  ========================================== */}
+
+                  <motion.ul
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{
+                      once: true,
+                      amount: 0.15,
+                    }}
+                    variants={pointsContainer}
+                    className="
+                      mt-7
+                      hidden
+                      space-y-3.5
+                      text-left
+
+                      lg:block
 
                       2xl:mt-9
                       2xl:space-y-5
@@ -331,6 +418,7 @@ export default function FeatureSpotlights() {
                           className="
                             tick
                             shrink-0
+
                             2xl:mt-1
                           "
                         />
