@@ -168,10 +168,10 @@ export default function FeatureSpotlights() {
                   lg:grid-cols-2
                   lg:gap-16
 
-                  2xl:max-w-[1800px]
+              
                   2xl:grid-cols-[0.9fr_1.1fr]
                   2xl:gap-24
-                  2xl:px-12
+
                 "
               >
                 {/* =========================================

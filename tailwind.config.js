@@ -26,7 +26,7 @@ module.exports = {
         body: ["var(--font-body)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        shell: "1200px",
+        shell: "1280px",
       },
       keyframes: {
         marquee: {

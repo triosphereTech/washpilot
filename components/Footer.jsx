@@ -1,6 +1,8 @@
 "use client";
 
 import Logo from "./Logo";
+import ZenoelWhite from "../public/images/Brand/Zenoel_White.png";
+import Image from "next/image"
 import HeroBg from "@/public/images/HeroBg.png";
 import {
   FaLinkedinIn,
@@ -78,8 +80,6 @@ export default function Footer() {
         className="
           shell
 
-          2xl:max-w-[1800px]
-          2xl:px-12
         "
       >
         {/* =========================================
@@ -112,7 +112,16 @@ export default function Footer() {
               lg:justify-start
             "
           >
-            <Logo tone="light" size="lg" />
+            <Image
+              src={ZenoelWhite}
+              alt="Zenoel Logo"
+              className="
+                h-12
+                w-auto
+
+                2xl:h-10
+              "
+            />
           </div>
 
           {/* =========================================
@@ -179,7 +188,7 @@ export default function Footer() {
               {/* EMAIL */}
 
               <a
-                href="mailto:getinvoice@petpooja.com"
+                href="mailto:getinvoice@techtriosphere.com"
                 className="
                   inline-flex
                   items-center

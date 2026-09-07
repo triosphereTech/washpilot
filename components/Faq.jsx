@@ -84,10 +84,10 @@ export default function Faq() {
           lg:items-start
           lg:gap-16
 
-          2xl:max-w-[1800px]
+          
           2xl:grid-cols-[0.85fr_1.15fr]
           2xl:gap-24
-          2xl:px-12
+         
         "
       >
         {/* ==============================

@@ -262,25 +262,25 @@ export default function Industries() {
         512px
         */
 
-        @keyframes columnUp {
-          from {
-            transform: translate3d(0, 0, 0);
-          }
+@keyframes columnUp {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
 
-          to {
-            transform: translate3d(0, -512px, 0);
-          }
-        }
+  to {
+    transform: translate3d(0, calc(-4 * (112px + 16px)), 0);
+  }
+}
 
-        @keyframes columnDown {
-          from {
-            transform: translate3d(0, -512px, 0);
-          }
+@keyframes columnDown {
+  from {
+    transform: translate3d(0, calc(-4 * (112px + 16px)), 0);
+  }
 
-          to {
-            transform: translate3d(0, 0, 0);
-          }
-        }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
 
         /*
         ========================================
@@ -296,25 +296,25 @@ export default function Industries() {
         128 × 4 + 20 × 4 = 592px
         */
 
-        @keyframes columnUp2xl {
-          from {
-            transform: translate3d(0, 0, 0);
-          }
+@keyframes columnUp2xl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
 
-          to {
-            transform: translate3d(0, -592px, 0);
-          }
-        }
+  to {
+    transform: translate3d(0, calc(-4 * (128px + 20px)), 0);
+  }
+}
 
-        @keyframes columnDown2xl {
-          from {
-            transform: translate3d(0, -592px, 0);
-          }
+@keyframes columnDown2xl {
+  from {
+    transform: translate3d(0, calc(-4 * (128px + 20px)), 0);
+  }
 
-          to {
-            transform: translate3d(0, 0, 0);
-          }
-        }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
 
         /*
         ========================================
@@ -436,9 +436,9 @@ export default function Industries() {
             lg:grid-cols-[0.9fr_1.1fr]
             lg:gap-16
 
-            2xl:max-w-[1800px]
+      
             2xl:gap-20
-            2xl:px-12
+       
           "
         >
           {/* --------------------------------
@@ -567,39 +567,46 @@ export default function Industries() {
               DESKTOP
           --------------------------------- */}
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{
-              once: true,
-              amount: 0.05,
-            }}
-            variants={cardsReveal}
-            className="
-              relative
-              hidden
-              grid-cols-2
-              gap-4
+       <div
+  className="
+    relative
+    hidden
+    2xl:rotate-6
+    lg:block
+  "
+>
+  <motion.div
+    initial="hidden"
+    whileInView="visible"
+    viewport={{
+      once: true,
+      amount: 0.05,
+    }}
+    variants={cardsReveal}
+    className="
+      grid
+      grid-cols-2
+      gap-4
 
-              sm:grid-cols-3
-              lg:grid
+      sm:grid-cols-3
 
-              2xl:gap-5
-              2xl:rotate-6
-            "
-            aria-hidden="true"
-          >
-            <Column items={groups[0]} />
+      2xl:gap-5
+    "
+    aria-hidden="true"
+  >
+    <Column items={groups[0]} />
 
-            <Column
-              items={groups[1]}
-              reverse
-            />
+    <Column
+      items={groups[1]}
+      reverse
+    />
 
-            <div className="hidden sm:block">
-              <Column items={groups[2]} />
-            </div>
-          </motion.div>
+    <div className="hidden sm:block">
+      <Column items={groups[2]} />
+    </div>
+  </motion.div>
+</div>
+
 
           {/* --------------------------------
               ACCESSIBLE CONTENT

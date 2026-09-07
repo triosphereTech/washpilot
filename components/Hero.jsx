@@ -10,6 +10,7 @@ export default function Hero() {
       className="
         relative min-h-screen overflow-hidden
         bg-cover bg-center bg-no-repeat
+       
         text-white
       "
       style={{ backgroundImage: `url(${HeroBg.src})` }}
@@ -17,20 +18,18 @@ export default function Hero() {
       <div
         className="
           flex min-h-screen items-center
-          px-1 pt-[1px] lg:pt-[72px]
-          sm:px-8
-          lg:px-10
-          2xl:px-16
+          px-5 pt-[1px] lg:pt-[72px]
+           shell
         "
       >
         <div
           className="
-            shell mx-auto w-full
+           
             grid items-center
             gap-10
             lg:grid-cols-2
             lg:gap-8
-            2xl:max-w-[1800px]
+   
             2xl:gap-16
           "
         >

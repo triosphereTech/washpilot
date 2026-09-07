@@ -111,8 +111,7 @@ export default function Pricing() {
         className="
           shell
 
-          2xl:max-w-[1800px]
-          2xl:px-12
+         
         "
       >
         {/* =========================================
@@ -291,8 +290,7 @@ export default function Pricing() {
 
     sm:p-6
 
-    2xl:w-auto
-    2xl:p-10
+
   "
 >
   <span
@@ -355,8 +353,7 @@ export default function Pricing() {
 
     sm:p-6
 
-    2xl:w-auto
-    2xl:p-10
+
   "
 >
   <span

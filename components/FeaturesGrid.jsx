@@ -87,8 +87,7 @@ export default function FeaturesGrid() {
         className="
           shell
 
-          2xl:max-w-[1800px]
-          2xl:px-12
+       
         "
       >
         {/* ==============================

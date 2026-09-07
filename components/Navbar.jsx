@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import ZenoelBlue from "../public/images/Brand/Zenoel_Blue.png";
+import ZenoelWhite from "../public/images/Brand/Zenoel_White.png";
 import {
   FaLayerGroup,
   FaCarSide,
@@ -114,34 +116,43 @@ export default function Navbar() {
             w-full
             items-center
             justify-between
-            px-5
-
-            sm:px-6
-
-            lg:px-8
+            shell
 
             h-[72px]
 
-            2xl:max-w-[1800px]
+            max-w-7xl
             2xl:h-[92px]
-            2xl:px-12
+            2xl:px-5
           "
         >
           {/* LOGO */}
 
-          <a
-            href="#top"
-            aria-label="WashPilot home"
-            onClick={closeMenu}
-            className="
-              shrink-0
+  {/* LOGO */}
 
-              2xl:scale-[1.15]
-              2xl:origin-left
-            "
-          >
-            <Logo tone={scrolled ? "dark" : "light"} />
-          </a>
+<a
+  href="#top"
+  aria-label="WashPilot home"
+  onClick={closeMenu}
+  className="
+    shrink-0
+    2xl:scale-[1.15]
+    2xl:origin-left
+  "
+>
+  <img
+    src={scrolled ? ZenoelBlue.src : ZenoelWhite.src}
+    alt="WashPilot"
+    className="
+      h-auto
+      w-[140px]
+      transition-opacity
+      duration-300
+
+      2xl:w-[130px]
+    "
+  />
+</a>
+
 
           {/* =================================================
               DESKTOP NAVIGATION
@@ -190,9 +201,10 @@ export default function Navbar() {
                     : "btn-ghost"
                 }
 
-                2xl:px-9
-                2xl:py-4
-                2xl:text-[17px]
+                px-4
+                py-2.5
+                text-md
+                font-semibold
               `}
             >
               Book a free demo
@@ -535,9 +547,9 @@ export default function Navbar() {
                 gap-2
                 rounded-xl
                 bg-[#2C4A8A]
-                px-6
-                py-3.5
-                text-sm
+                px-4
+                py-2.5
+                text-md
                 font-semibold
                 text-white
                 transition
