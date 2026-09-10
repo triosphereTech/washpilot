@@ -60,20 +60,23 @@ export default function Strengths() {
         </motion.span>
 
         {/* Heading */}
-        <motion.h2
-          variants={item}
-          className="
-            h-section font-semibold mx-auto mt-6 max-w-3xl
+       <motion.h2
+  variants={item}
+  className="
+    h-section font-semibold mx-auto mt-6 max-w-2xl
 
-            2xl:mt-8
-            2xl:max-w-5xl
-            2xl:text-[4.25rem]
-            2xl:leading-[1.08]
-          "
-        >
-          Tidy up the counter,
-          <br className="hidden sm:block" /> grow the bays
-        </motion.h2>
+    2xl:mt-8
+    2xl:max-w-5xl
+    2xl:text-[4.25rem]
+    2xl:leading-[1.08]
+  "
+>
+  Everything your wash needs
+  <br />
+  <span className="inline-block mt-2">
+    on its busiest day
+  </span>
+</motion.h2>
 
         {/* Description */}
         <motion.p

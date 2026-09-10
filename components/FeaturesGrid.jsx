@@ -21,24 +21,44 @@ const features = [
     title: "Multi-counter billing",
     body: "Run more than one billing counter at the same time.",
     image: Invoice,
+    points: [
+      "Each counter runs independently, no waiting",
+      "Bills sync instantly across all counters",
+      "Separate cash drawers per counter supported",
+    ],
     icon: <FaCashRegister className="h-5 w-5" />,
   },
   {
     title: "Simple reports",
     body: "See sales, services, and GST in a few taps.",
     image: Financial,
+    points: [
+      "Daily, weekly and monthly revenue at a glance",
+      "Service-wise and staff-wise breakdowns",
+      "Export or share reports as PDF instantly",
+    ],
     icon: <FaChartLine className="h-5 w-5" />,
   },
   {
     title: "Staff access",
     body: "Give each staff member only the tools they need.",
     image: Booking,
+    points: [
+      "Role-based login for owner, manager and staff",
+      "Staff can't see billing or reports unless allowed",
+      "Track attendance and jobs completed per person",
+    ],
     icon: <FaUserShield className="h-5 w-5" />,
   },
   {
     title: "Easy payments",
     body: "Take cash, UPI, or card and track pending payments.",
     image: Packages,
+    points: [
+      "Payment method recorded on every invoice",
+      "Pending dues flagged and followed up easily",
+      "End-of-day cash and UPI totals auto-calculated",
+    ],
     icon: <FaCreditCard className="h-5 w-5" />,
   },
 ];
@@ -208,7 +228,7 @@ export default function FeaturesGrid() {
                 {/* TEXT */}
 
              <div className="text-center lg:text-left">
-                  <span
+                  {/* <span
                     className="
                     hidden lg:inline-flex
                       h-11
@@ -228,7 +248,7 @@ export default function FeaturesGrid() {
                     <span className="2xl:scale-125">
                       {f.icon}
                     </span>
-                  </span>
+                  </span> */}
 
                   <h3
                     className="
@@ -236,7 +256,7 @@ export default function FeaturesGrid() {
                       text-xl
                       font-bold
                       text-ink
-
+                      text-left
                       2xl:mt-7
                       2xl:text-[1.65rem]
                       2xl:leading-tight
@@ -245,7 +265,7 @@ export default function FeaturesGrid() {
                     {f.title}
                   </h3>
 
-                  <p
+                  {/* <p
                     className="
                       mt-3
                       text-sm
@@ -259,40 +279,68 @@ export default function FeaturesGrid() {
                     "
                   >
                     {f.body}
-                  </p>
+                  </p> */}
+                  <ul
+                    className="
+                      mt-4
+                      space-y-2
+                      text-sm
+                      text-slate-body
+
+                      2xl:mt-5
+                      2xl:text-base
+                    "
+                  >
+                    {f.points.map((point, index) => (
+                      <li
+                        key={index}
+                        className="
+                          flex
+                          items-start
+                          justify-start
+                          text-left
+                          gap-2
+                        "
+                      >
+                        <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-brand/20" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 {/* IMAGE */}
 
-                <div
-                  className="
-                    relative
-                    mx-auto
-                    aspect-square
-                    w-full
-                    max-w-[320px]
+               <div
+  className="
+    relative
+    mx-auto
+    aspect-[4/3]
+    w-full
+    max-w-[320px]
 
-                    2xl:max-w-[380px]
-                  "
-                >
-                  <Image
-                    src={f.image}
-                    alt={f.title}
-                    fill
-                    sizes="
-                      (min-width: 1536px) 380px,
-                      (min-width: 1024px) 320px,
-                      50vw
-                    "
-                    className="
-                      object-contain
-                      object-bottom
-                      transition-transform
-                      duration-300
-                      group-hover:scale-[1.02]
-                    "
-                  />
-                </div>
+    2xl:max-w-[380px]
+  "
+>
+  <Image
+    src={f.image}
+    alt={f.title}
+    fill
+    sizes="
+      (min-width: 1536px) 380px,
+      (min-width: 1024px) 320px,
+      50vw
+    "
+    className="
+      object-contain
+      object-bottom
+      transition-transform
+      duration-300
+      group-hover:scale-[1.02]
+    "
+  />
+</div>
+
               </div>
             </motion.article>
           ))}

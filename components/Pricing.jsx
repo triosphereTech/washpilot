@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 
 const rows = [
-  ["Offline billing mode", true, true],
+  // ["Offline billing mode", true, true],
   ["Multi-counter billing", true, true],
   ["Multi-user access", true, true],
   ["Booking & bay management", true, true],
@@ -12,12 +12,16 @@ const rows = [
   ["Customer & vehicle history", true, true],
   ["24/7 customer support", true, true],
   ["On-site training & installation", true, true],
-  ["Wash packages & memberships", false, true],
-  ["Multi-branch / franchise view", false, true],
-  ["Staff roles & permissions", false, true],
-  ["Expense & bank reconciliation", false, true],
-  ["Profit & loss reporting", false, true],
-  ["Doorstep / fleet job sheets", false, true],
+  ["Wash packages & memberships", true, true],
+  ["Multi-branch / franchise view", true, true],
+  ["Staff roles & permissions", true, true],
+  ["Expense & bank reconciliation", true, true],
+  ["Profit & loss reporting", true, true],
+  ["WhatsApp API", true, true],
+  ["WhatsApp Number Onboarding", false, true],
+  ["Custom Mobile App", false, true],
+["Custom Web Portal", false, true],
+  // ["Doorstep / fleet job sheets", false, true],
 ];
 
 const VISIBLE = 8;

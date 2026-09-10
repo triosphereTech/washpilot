@@ -1,9 +1,10 @@
+
 "use client";
 
-import Logo from "./Logo";
 import ZenoelWhite from "../public/images/Brand/Zenoel_White.png";
-import Image from "next/image"
+import Image from "next/image";
 import HeroBg from "@/public/images/HeroBg.png";
+
 import {
   FaLinkedinIn,
   FaInstagram,
@@ -38,6 +39,33 @@ const socials = [
   },
 ];
 
+const offices = [
+  {
+    country: "India",
+    address: "Ahmedabad, Gujarat - 380009",
+    phone: "+91 63514-96499",
+    email: "info@zenoel.com",
+  },
+  {
+    country: "United States",
+    address: "New York, NY",
+    phone: "+1 (705) 288-7208",
+    email: "info@zenoel.com",
+  },
+  {
+    country: "Canada",
+    address: "Toronto, Ontario",
+    phone: "+1 (705) 288-7208",
+    email: "info@zenoel.com",
+  },
+  {
+    country: "United Kingdom",
+    address: "London, United Kingdom",
+    phone: "+44 96248-72630",
+    email: "info@zenoel.com",
+  },
+];
+
 const legal = [
   "Privacy",
   "Compliance",
@@ -60,58 +88,34 @@ export default function Footer() {
       className="
         relative
         overflow-hidden
-
         bg-cover
         bg-center
         bg-no-repeat
         py-6
         text-white
-
         sm:py-7
-
-
         2xl:py-8
       "
       style={{
         backgroundImage: `url(${HeroBg.src})`,
       }}
     >
-      <div
-        className="
-          shell
+      <div className="shell">
 
-        "
-      >
         {/* =========================================
-            MAIN FOOTER CONTENT
+            LOGO + SOCIAL ICONS
         ========================================== */}
 
         <div
           className="
             flex
-            flex-col
             items-center
-
-            lg:grid
-            lg:grid-cols-[1fr_1.2fr_1fr]
-            lg:items-center
-            lg:gap-8
-
-            2xl:gap-12
+            justify-between
           "
         >
-          {/* =========================================
-              LOGO
-          ========================================== */}
+          {/* LOGO */}
 
-          <div
-            className="
-              flex
-              justify-center
-
-              lg:justify-start
-            "
-          >
+          <div>
             <Image
               src={ZenoelWhite}
               alt="Zenoel Logo"
@@ -124,127 +128,58 @@ export default function Footer() {
             />
           </div>
 
-          {/* =========================================
-              CONTACT
-          ========================================== */}
+          {/* SOCIAL ICONS */}
 
           <div
             className="
-              mt-5
-              text-center
+            hidden
+              lg:flex
+              items-center
+              gap-3
 
-              lg:mt-0
+              sm:gap-4
             "
           >
-            <p
-              className="
-                text-sm
-                font-semibold
+            {socials.map((s) => {
+              const Icon = s.icon;
 
-                2xl:text-base
-              "
-            >
-              Connect with us:
-            </p>
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  aria-label={s.label}
+                  className="
+                    flex
+                    h-10
+                    w-10
+                    items-center
+                    justify-center
+                    rounded-full
+                    border
+                    border-white
+                    text-white
+                    transition-all
+                    duration-200
+                    hover:bg-white
+                    hover:text-[#172586]
 
-            <div
-              className="
-                mt-3
-                flex
-                items-center
-                justify-center
-                gap-4
-                whitespace-nowrap
-                text-xs
+                    sm:h-11
+                    sm:w-11
 
-                sm:gap-5
-
-                2xl:mt-2
-                2xl:gap-5
-                2xl:text-sm
-              "
-            >
-              {/* PHONE */}
-
-              <a
-                href="tel:+919227980766"
-                className="
-                  inline-flex
-                  items-center
-                  gap-1.5
-                  underline
-                  underline-offset-2
-                  transition-opacity
-                  hover:opacity-70
-                "
-              >
-                <FaPhone className="h-3 w-3 shrink-0" />
-
-                <span>
-                  +91 83203 - 33166
-                </span>
-              </a>
-
-              {/* EMAIL */}
-
-              <a
-                href="mailto:getinvoice@techtriosphere.com"
-                className="
-                  inline-flex
-                  items-center
-                  gap-1.5
-                  underline
-                  underline-offset-2
-                  transition-opacity
-                  hover:opacity-70
-                "
-              >
-                <FaEnvelope className="h-3 w-3 shrink-0" />
-
-                <span>
-                  info@triospheretech.com
-                </span>
-              </a>
-            </div>
+                    2xl:h-12
+                    2xl:w-12
+                  "
+                >
+                  <Icon
+                    className="
+                      h-4
+                      w-4
+                    "
+                  />
+                </a>
+              );
+            })}
           </div>
-
-          {/* =========================================
-              ADDRESS
-          ========================================== */}
-
-          <address
-            className="
-              mt-5
-              flex
-              items-start
-              justify-center
-              gap-1.5
-              text-center
-              text-xs
-              not-italic
-              leading-5
-
-              lg:mt-0
-              lg:justify-end
-              lg:text-left
-
-              2xl:text-sm
-              2xl:leading-6
-            "
-          >
-            <FaLocationDot
-              className="
-                mt-0.5
-                h-3.5
-                w-3.5
-                shrink-0
-              "
-            />
-
-            <span>
-              Ahmedabad, Gujarat - 380009
-            </span>
-          </address>
         </div>
 
         {/* =========================================
@@ -256,68 +191,181 @@ export default function Footer() {
             mt-5
             border-t
             border-white/15
-
-            2xl:mt-5
           "
         />
 
         {/* =========================================
-            SOCIAL ICONS
+            OFFICES / CONTACT INFORMATION
         ========================================== */}
 
         <div
           className="
-            flex
-            justify-center
-            gap-7
-            py-5
+            grid
+            grid-cols-2
+            gap-8
+            py-6
 
-            sm:gap-8
+            md:grid-cols-4
+            md:gap-6
+            lg:py-7
 
-            2xl:gap-4
-            2xl:py-4
+            2xl:py-8
           "
         >
-          {socials.map((s) => {
-            const Icon = s.icon;
+          {offices.map((office) => (
+            <div
+              key={office.country}
+              className="
+                flex
+                flex-col
+                gap-2
+              "
+            >
+              {/* COUNTRY */}
 
-            return (
-              <a
-                key={s.label}
-                href={s.href}
-                aria-label={s.label}
+              <p
                 className="
-                  flex
-                  h-12
-                  w-12
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-white
-                  text-white
-                  transition-all
-                  duration-200
-                  hover:bg-white
-                  hover:text-[#172586]
-
-                  2xl:h-12
-                  2xl:w-12
+                text-md
+                  md:text-lg
+                  font-semibold
+                  2xl:text-base
                 "
               >
-                <Icon
-                  className="
-                    h-4
-                    w-4
+                {office.country}
+              </p>
 
-                    2xl:h-4
-                    2xl:w-4
+              {/* ADDRESS */}
+
+              <div
+                className="
+                  flex
+                  items-start
+                  gap-2
+                  text-xs
+                  md:text-sm
+                  leading-5
+                  text-white/80
+
+                  2xl:text-sm
+                  2xl:leading-6
+                "
+              >
+                <FaLocationDot
+                  className="
+                    mt-1
+                    h-3.5
+                    w-3.5
+                    shrink-0
                   "
                 />
+
+                <span>
+                  {office.address}
+                </span>
+              </div>
+
+              {/* PHONE */}
+
+              <a
+                href={`tel:${office.phone}`}
+                className="
+                  inline-flex
+                  items-center
+                  gap-2
+                  text-xs
+                  md:text-sm
+                  text-white/80
+                  transition-opacity
+                  hover:opacity-70
+
+                  2xl:text-sm
+                "
+              >
+                <FaPhone className="h-.53 w-3.5 shrink-0" />
+
+                <span>
+                  {office.phone}
+                </span>
               </a>
-            );
-          })}
+
+              {/* EMAIL */}
+
+              <a
+                href={`mailto:${office.email}`}
+                className="
+                  inline-flex
+                  items-center
+                  gap-2
+                  text-xs
+                  md:text-sm
+                  text-white/80
+                  transition-opacity
+                  hover:opacity-70
+
+                  2xl:text-sm
+                "
+              >
+                <FaEnvelope className="h-3.5 w-3.5 shrink-0" />
+
+                <span>
+                  {office.email}
+                </span>
+              </a>
+            </div>
+          ))}
         </div>
+
+          <div
+            className="
+            flex
+              lg:hidden
+              items-center
+              justify-center
+              gap-12
+              pb-4
+              sm:gap-4
+            "
+          >
+            {socials.map((s) => {
+              const Icon = s.icon;
+
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  aria-label={s.label}
+                  className="
+                    flex
+                    h-10
+                    w-10
+                    items-center
+                    justify-center
+                    rounded-full
+                    border
+                    border-white
+                    text-white
+                    transition-all
+                    duration-200
+                    hover:bg-white
+                    hover:text-[#172586]
+
+                    sm:h-11
+                    sm:w-11
+
+                    2xl:h-12
+                    2xl:w-12
+                  "
+                >
+                  <Icon
+                    className="
+                      h-4
+                      w-4
+                    "
+                  />
+                </a>
+              );
+            })}
+          </div>
 
         {/* =========================================
             DIVIDER
@@ -353,7 +401,7 @@ export default function Footer() {
           "
         >
           <p className="inline">
-            COPYRIGHT © {new Date().getFullYear()} — WashPilot
+            COPYRIGHT © {new Date().getFullYear()} - Zenoel
           </p>
 
           <span className="hidden lg:inline">
@@ -369,13 +417,7 @@ export default function Footer() {
                   </span>
                 )}
 
-                <a
-                  href="#"
-                  className="
-                    transition-opacity
-                    hover:opacity-70
-                  "
-                >
+                <a href="#" className="transition-opacity hover:opacity-70">
                   {item}
                 </a>
               </span>

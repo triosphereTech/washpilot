@@ -8,6 +8,11 @@ import {
   PackageMock,
   FinanceMock,
 } from "./MockPanel";
+import Image from "next/image"; 
+import One from "../public/images/Strengths/One.png";
+import Two from "../public/images/Strengths/Two.png";
+import Three from "../public/images/Strengths/Three.png";
+import Four from "../public/images/Strengths/Four.png";
 
 const spotlights = [
   {
@@ -18,40 +23,40 @@ const spotlights = [
       "Assign staff per job and track who did what",
       "Walk-ins added in seconds, no slot juggling",
     ],
-    Mock: BookingMock,
+    image: One,
     flip: false,
   },
   {
     title: "GST invoicing that just adds up",
-    body: "Tax is worked out on every bill and split into CGST and SGST for you. Turn GST off entirely if your business doesn't charge it — the invoice adjusts itself.",
+    body: "Tax is calculated on every bill and split into CGST and SGST automatically. Toggle GST off if your business doesn't charge it - the invoice corrects itself instantly.",
     points: [
       "CGST / SGST split at your own rate",
       "Share or print the invoice as a PDF",
       "GSTR-ready summaries for your accountant",
     ],
-    Mock: GstMock,
+    image: Two,
     flip: true,
   },
   {
-    title: "Packages that keep cars coming back",
-    body: "Sell monthly wash plans and detailing bundles, then let the app count down the visits. Redeeming a package at the counter takes one tap and leaves a clean record.",
+    title: "Turn one-time visits into regulars",
+    body: "Sell monthly wash plans and detailing bundles, then let the app track every visit. Redeeming a package at the counter takes one tap and keeps your records clean.",
     points: [
       "Wash credits deducted automatically on redemption",
       "Expiry dates and balances visible to the counter",
       "Customer history with vehicles and lifetime spend",
     ],
-    Mock: PackageMock,
+    image: Four,
     flip: false,
   },
   {
     title: "Money in, money out, in one place",
-    body: "Collect by cash, UPI or card against the right bank account, log the day's expenses, and read the profit without exporting anything to a spreadsheet.",
+    body: "Collect by cash, UPI or card linked to the right bank account, log daily expenses, and read your profit - no spreadsheet, no export needed.",
     points: [
       "Payment split by method and bank account",
       "Expenses, salaries and supplies tracked daily",
       "Profit and loss ready whenever you open the app",
     ],
-    Mock: FinanceMock,
+    image: Three,
     flip: true,
   },
 ];
@@ -146,7 +151,7 @@ export default function FeatureSpotlights() {
   return (
     <div className="pb-8 2xl:pb-16">
       {spotlights.map(
-        ({ title, body, points, Mock, flip }, index) => {
+       ({ title, body, points, image, flip }, index) => {
           const isOpen = openIndex === index;
 
           return (
@@ -197,9 +202,14 @@ export default function FeatureSpotlights() {
                     2xl:justify-center
                   `}
                 >
-                  <div className="w-full 2xl:max-w-[760px]">
-                    <Mock />
-                  </div>
+                 <div className="w-full 2xl:max-w-[760px]">
+  <Image
+    src={image}
+    alt={title}
+    className="h-auto w-full object-contain"
+    priority={index === 0}
+  />
+</div>
                 </motion.div>
 
                 {/* =========================================
@@ -233,11 +243,8 @@ export default function FeatureSpotlights() {
                       max-w-3xl
                       text-left
                       font-normal
-
                       lg:font-semibold
-
-                      2xl:text-[3.25rem]
-                      2xl:leading-[1.1]
+                    
                     "
                   >
                     {title}

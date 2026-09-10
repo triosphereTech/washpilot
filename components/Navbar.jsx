@@ -13,6 +13,11 @@ import {
 } from "react-icons/fa6";
 
 const links = [
+   {
+    label: "About",
+    href: "/about",
+    icon: FaLayerGroup,
+  },
   {
     label: "Features",
     href: "#features",
@@ -320,252 +325,290 @@ export default function Navbar() {
           independent stacking layer.
       ====================================================== */}
 
-      <div
-        id="mobile-menu"
-        aria-hidden={!open}
-        className={`
-          fixed
-          inset-0
-          z-[9999]
-          bg-white
+<div
+  id="mobile-menu"
+  aria-hidden={!open}
+  className={`
+    fixed
+    inset-0
+    z-[10001]
+    bg-white
 
-          lg:hidden
+    lg:hidden
 
-          transition-opacity
-          duration-300
+    transition-opacity
+    duration-300
 
-          ${
-            open
-              ? "pointer-events-auto opacity-100"
-              : "pointer-events-none opacity-0"
-          }
-        `}
-        style={{
-          backgroundColor: "#ffffff",
-        }}
+    ${
+      open
+        ? "pointer-events-auto opacity-100"
+        : "pointer-events-none opacity-0"
+    }
+  `}
+>
+  <div
+    className={`
+      flex
+      h-full
+      w-full
+      flex-col
+      overflow-y-auto
+      bg-white
+
+      transition-transform
+      duration-300
+      ease-out
+
+      ${
+        open
+          ? "translate-y-0"
+          : "translate-y-2"
+      }
+    `}
+  >
+    {/* =================================================
+        MOBILE MENU HEADER
+    ================================================== */}
+
+    <div
+      className="
+        flex
+        h-[92px]
+        shrink-0
+        items-center
+        justify-between
+        border-b
+        border-[#ECEEF1]
+        px-6
+
+        sm:px-8
+      "
+    >
+      {/* LOGO */}
+
+      <a
+        href="#top"
+        aria-label="WashPilot home"
+        onClick={closeMenu}
+        className="shrink-0"
       >
-        {/* =================================================
-            MENU CONTENT
-        ================================================== */}
+        <img
+          src={ZenoelBlue.src}
+          alt="WashPilot"
+          className="
+            h-auto
+            w-[136px]
 
-        <div
+            sm:w-[145px]
+          "
+        />
+      </a>
+
+      {/* CLOSE BUTTON */}
+
+      <button
+        type="button"
+        onClick={closeMenu}
+        aria-label="Close menu"
+        className="
+          flex
+          h-14
+          w-14
+          shrink-0
+          items-center
+          justify-center
+          rounded-md
+          border
+          border-[#E5E7EB]
+          bg-white
+          text-[#1F2937]
+          transition-colors
+          duration-200
+          hover:bg-[#F8F9FA]
+        "
+      >
+        <span className="sr-only">Close menu</span>
+
+        <span className="relative block h-7 w-7">
+          {/* X — diagonal 1 */}
+
+          <span
+            className="
+              absolute
+              left-1/2
+              top-1/2
+              h-[2px]
+              w-7
+              -translate-x-1/2
+              -translate-y-1/2
+              rotate-45
+              rounded-full
+              bg-[#1F2937]
+            "
+          />
+
+          {/* X — diagonal 2 */}
+
+          <span
+            className="
+              absolute
+              left-1/2
+              top-1/2
+              h-[2px]
+              w-7
+              -translate-x-1/2
+              -translate-y-1/2
+              -rotate-45
+              rounded-full
+              bg-[#1F2937]
+            "
+          />
+        </span>
+      </button>
+    </div>
+
+    {/* =================================================
+        MOBILE NAVIGATION
+    ================================================== */}
+
+    <nav className="flex flex-col">
+      {links.map((link, index) => (
+        <a
+          key={link.href}
+          href={link.href}
+          onClick={closeMenu}
           className={`
+            group
             flex
-            h-full
-            w-full
-            flex-col
-            overflow-y-auto
+            min-h-[74px]
+            items-center
+            justify-between
+            border-b
+            border-[#ECEEF1]
+            px-6
 
-            bg-white
+            text-[19px]
+            font-medium
+            text-[#202A3A]
 
-            px-5
-            pb-6
-            pt-[96px]
+            transition-all
+            duration-300
 
+            sm:min-h-[82px]
             sm:px-8
-            sm:pb-8
-            sm:pt-[108px]
-
-            transition-transform
-            duration-500
-            ease-[cubic-bezier(0.22,1,0.36,1)]
+            sm:text-[21px]
 
             ${
               open
-                ? "translate-y-0"
-                : "translate-y-5"
+                ? "translate-x-0 opacity-100"
+                : "translate-x-3 opacity-0"
             }
           `}
+          style={{
+            transitionDelay: open
+              ? `${80 + index * 45}ms`
+              : "0ms",
+          }}
         >
-          {/* =============================================
-              HEADER
-          ============================================== */}
+          {/* LABEL */}
 
-          <div className="mb-6 sm:mb-8">
-            <span
-              className="
-                text-xs
-                font-bold
-                uppercase
-                tracking-[0.18em]
-                text-[#2C4A8A]/60
-              "
-            >
-              WashPilot
-            </span>
+          <span>
+            {link.label}
+          </span>
 
-            <h2
-              className="
-                mt-2
-                font-display
-                text-2xl
-                font-semibold
-                text-ink
+          {/* CHEVRON */}
 
-                sm:text-3xl
-              "
-            >
-              Explore WashPilot
-            </h2>
-          </div>
-
-          {/* =============================================
-              NAVIGATION LINKS
-          ============================================== */}
-
-          <div className="flex flex-col gap-2 sm:gap-3">
-            {links.map((link, index) => {
-              const Icon = link.icon;
-
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMenu}
-                  className={`
-                    group
-                    flex
-                    items-center
-                    justify-between
-                    rounded-2xl
-                    border
-                    border-brand-wash
-                    bg-brand-tint/30
-                    px-4
-                    py-4
-
-                    sm:px-5
-                    sm:py-5
-
-                    transition-all
-                    duration-300
-
-                    ${
-                      open
-                        ? "translate-x-0 opacity-100"
-                        : "translate-x-5 opacity-0"
-                    }
-                  `}
-                  style={{
-                    transitionDelay: open
-                      ? `${100 + index * 60}ms`
-                      : "0ms",
-                  }}
-                >
-                  <span className="flex items-center gap-4">
-                    {/* ICON */}
-
-                    <span
-                      className="
-                        flex
-                        h-11
-                        w-11
-                        shrink-0
-                        items-center
-                        justify-center
-                        rounded-xl
-                        bg-[#2C4A8A]
-                        text-white
-
-                        sm:h-12
-                        sm:w-12
-                      "
-                    >
-                      <Icon size={18} />
-                    </span>
-
-                    {/* LABEL */}
-
-                    <span
-                      className="
-                        text-base
-                        font-semibold
-                        text-ink
-
-                        sm:text-lg
-                      "
-                    >
-                      {link.label}
-                    </span>
-                  </span>
-
-                  {/* ARROW */}
-
-                  <FaArrowRight
-                    size={14}
-                    className="
-                      text-[#2C4A8A]/50
-                      transition-transform
-                      duration-300
-                      group-hover:translate-x-1
-                      group-hover:text-[#2C4A8A]
-                    "
-                  />
-                </a>
-              );
-            })}
-          </div>
-
-          {/* =============================================
-              BOTTOM CTA
-          ============================================== */}
-
-          <div
-            className={`
-              mt-auto
-              pt-8
-
-              transition-all
-              duration-500
-
-              ${
-                open
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-5 opacity-0"
-              }
-            `}
-            style={{
-              transitionDelay: open
-                ? "350ms"
-                : "0ms",
-            }}
+          <span
+            className="
+              text-[26px]
+              font-light
+              leading-none
+              text-[#98A2B3]
+              transition-transform
+              duration-200
+              group-hover:translate-x-1
+            "
           >
-            <div className="mb-4 h-px w-full bg-brand-wash" />
+            ›
+          </span>
+        </a>
+      ))}
+    </nav>
 
-            <p className="mb-4 text-sm text-slate-body">
-              Ready to make your car wash easier to manage?
-            </p>
+    {/* =================================================
+        BOTTOM CTA
+    ================================================== */}
 
-            <a
-              href="#demo"
-              onClick={closeMenu}
-              className="
-                flex
-                w-full
-                items-center
-                justify-center
-                gap-2
-                rounded-xl
-                bg-[#2C4A8A]
-                px-4
-                py-2.5
-                text-md
-                font-semibold
-                text-white
-                transition
-                hover:bg-[#233d73]
+    <div
+      className={`
+        mt-auto
+        border-t
+        border-[#ECEEF1]
+        px-6
+        pb-5
+        pt-6
 
-                sm:py-4
-                sm:text-base
-              "
-            >
-              Book a free demo
+        sm:px-8
+        sm:pb-8
+        sm:pt-7
 
-              <FaArrowRight size={14} />
-            </a>
-          </div>
-        </div>
-      </div>
+        transition-all
+        duration-500
+
+        ${
+          open
+            ? "translate-y-0 opacity-100"
+            : "translate-y-3 opacity-0"
+        }
+      `}
+      style={{
+        transitionDelay: open
+          ? "250ms"
+          : "0ms",
+      }}
+    >
+      <p
+        className="
+          mb-6
+          max-w-[430px]
+          text-[19px]
+          leading-[1.45]
+          text-[#6B7280]
+
+          sm:text-[21px]
+        "
+      >
+        Get in touch with our team to clarify your queries
+      </p>
+
+      <a
+        href="#demo"
+        onClick={closeMenu}
+        className="
+          inline-flex
+          min-h-[60px]
+          items-center
+          justify-center
+          rounded-md
+          bg-[#004aa2]
+          px-8
+          text-[18px]
+          font-semibold
+          text-white
+          transition-colors
+          duration-200
+          hover:bg-[#17202E]
+
+          sm:min-h-[64px]
+          sm:px-9
+          sm:text-[19px]
+        "
+      >
+        Book a free demo
+      </a>
+    </div>
+  </div>
+</div>
     </>
   );
 }
