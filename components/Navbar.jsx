@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
-import ZenoelBlue from "../public/images/Brand/Zenoel_Blue.png";
-import ZenoelWhite from "../public/images/Brand/Zenoel_White.png";
+import ZenoelBlue from "../public/images/Brand/Zenoel_Blue.webp";
+import ZenoelWhite from "../public/images/Brand/Zenoel_White.webp";
 import {
   FaLayerGroup,
   FaCarSide,
@@ -20,22 +20,22 @@ const links = [
   },
   {
     label: "Features",
-    href: "#features",
+    href: "/#features",
     icon: FaLayerGroup,
   },
   {
     label: "Who it's for",
-    href: "#industries",
+    href: "/#industries",
     icon: FaCarSide,
   },
   {
     label: "Pricing",
-    href: "#pricing",
+    href: "/#pricing",
     icon: FaTags,
   },
   {
     label: "FAQs",
-    href: "#faqs",
+    href: "/#faqs",
     icon: FaCircleQuestion,
   },
 ];
@@ -135,7 +135,7 @@ export default function Navbar() {
   {/* LOGO */}
 
 <a
-  href="#top"
+  href="/"
   aria-label="WashPilot home"
   onClick={closeMenu}
   className="

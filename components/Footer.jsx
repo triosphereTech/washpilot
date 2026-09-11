@@ -1,9 +1,9 @@
 
 "use client";
 
-import ZenoelWhite from "../public/images/Brand/Zenoel_White.png";
+import ZenoelWhite from "../public/images/Brand/Zenoel_White.webp";
 import Image from "next/image";
-import HeroBg from "@/public/images/HeroBg.png";
+import HeroBg from "@/public/images/HeroBg.webp";
 
 import {
   FaLinkedinIn,

@@ -16,7 +16,7 @@ import {
   FaNetworkWired,
 } from "react-icons/fa6";
 
-import HeroBg from "@/public/images/HeroBg.png";
+import HeroBg from "@/public/images/HeroBg.webp";
 
 const groups = [
   [

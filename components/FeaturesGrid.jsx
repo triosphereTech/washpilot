@@ -4,10 +4,10 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-import Invoice from "../public/images/features/InvoiceT.png";
-import Booking from "../public/images/features/BookingT.png";
-import Packages from "../public/images/features/PackagesT.png";
-import Financial from "../public/images/features/FinancialT.png";
+import Invoice from "../public/images/features/InvoiceT.webp";
+import Booking from "../public/images/features/BookingT.webp";
+import Packages from "../public/images/features/PackagesT.webp";
+import Financial from "../public/images/features/FinancialT.webp";
 
 import {
   FaCashRegister,

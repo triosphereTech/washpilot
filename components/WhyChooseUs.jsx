@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import HeroBg from "@/public/images/HeroBg.png";
+import HeroBg from "@/public/images/HeroBg.webp";
 
 const reasons = [
   {

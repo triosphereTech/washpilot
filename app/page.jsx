@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+
 import Hero from "@/components/Hero";
 import Strengths from "@/components/Strengths";
 import FeatureSpotlights from "@/components/FeatureSpotlights";
@@ -8,12 +8,12 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import Pricing from "@/components/Pricing";
 import Faq from "@/components/Faq";
 import ContactForm from "@/components/ContactForm";
-import Footer from "@/components/Footer";
+
 
 export default function HomePage() {
   return (
     <>
-      <Navbar />
+
       <main>
         <Hero />
         <Strengths />
@@ -25,7 +25,7 @@ export default function HomePage() {
         <Faq />
         <ContactForm />
       </main>
-      <Footer />
+      
     </>
   );
 }

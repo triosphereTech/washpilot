@@ -1,7 +1,7 @@
 import Image from "next/image";
-import HeroIllustration from "@/public/images/hero.png";
+import HeroIllustration from "@/public/images/hero.webp";
 import { FaArrowRight } from "react-icons/fa";
-import HeroBg from "@/public/images/HeroBg.png";
+import HeroBg from "@/public/images/HeroBg.webp";
 
 export default function Hero() {
   return (
