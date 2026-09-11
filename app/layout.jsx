@@ -79,7 +79,7 @@ export const metadata = {
         url: "/favicon.ico",
       },
       {
-        url: "/favicon.ico",
+        url: "/favicon.png",
         type: "image/png",
       },
     ],
