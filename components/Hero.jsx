@@ -1,7 +1,5 @@
 import Image from "next/image";
-import HeroIllustration from "@/public/images/hero.webp";
 import { FaArrowRight } from "react-icons/fa";
-import HeroBg from "@/public/images/HeroBg.webp";
 
 export default function Hero() {
   return (
@@ -10,30 +8,31 @@ export default function Hero() {
       className="
         relative min-h-screen overflow-hidden
         bg-cover bg-center bg-no-repeat
-       
         text-white
       "
-      style={{ backgroundImage: `url(${HeroBg.src})` }}
+      style={{
+        backgroundImage: "url('/images/HeroBg.webp')",
+      }}
     >
       <div
         className="
           flex min-h-screen items-center
           px-5 pt-[1px] lg:pt-[72px]
-           shell
+          shell
         "
       >
         <div
           className="
-           
             grid items-center
+            
             gap-10
             lg:grid-cols-2
             lg:gap-8
-   
             2xl:gap-16
           "
         >
           {/* ---------- copy ---------- */}
+
           <div className="hero-reveal text-center lg:text-left">
             <h1
               className="
@@ -51,7 +50,7 @@ export default function Hero() {
                 2xl:leading-[1.08]
               "
             >
-              The All-in-One Booking & Billing Platform for Car Washes
+              All-in-One Automotive Business Management Software
             </h1>
 
             <p
@@ -60,63 +59,68 @@ export default function Hero() {
                 mt-4
                 max-w-xl
                 text-xs
-                lg:text-base
                 leading-relaxed
                 text-white/80
                 lg:mx-0
                 lg:mt-6
+                lg:text-base
                 2xl:mt-8
                 2xl:max-w-2xl
                 2xl:text-lg
               "
             >
-              Streamline your bookings and billing, and keep every bay moving.
-              Track every wash and every rupee with WashPilot.
+              Manage bookings, billing, customers, staff, and daily operations
+              across your automotive business with Zenoel.
             </p>
 
-          <a
-  href="#demo"
-  className="
-    !mx-auto
-    mt-8
-    flex w-fit
-    items-center gap-2
-    btn-ghost
-    px-7 py-3
-    text-lg
+            <a
+              href="#demo"
+              className="
+                !mx-auto
+                mt-8
+                flex w-fit
+                items-center gap-2
+                btn-ghost
+                px-7 py-3
+                text-lg
 
-    lg:!mx-0
+                lg:!mx-0
 
-    2xl:mt-10
-    2xl:px-8
-    2xl:py-4
-    2xl:text-xl
-  "
->
-  Take A FREE Demo
-  <FaArrowRight />
-</a>
+                2xl:mt-10
+                2xl:px-8
+                2xl:py-4
+                2xl:text-xl
+              "
+            >
+              Take A FREE Demo
+              <FaArrowRight />
+            </a>
           </div>
 
           {/* ---------- illustration ---------- */}
-          <div className="flex items-center justify-center lg:justify-center">
-            <div className="hero-reveal hero-reveal-delay">
-              <Image
-                src={HeroIllustration}
-                alt="WashPilot"
-                priority
-                className="
-                  h-auto
-                  w-[700px]
-                  max-w-[115%]
-                  sm:w-[700px]
-                  sm:max-w-full
-                  lg:w-[720px]
-                  2xl:w-[900px]
-                "
-              />
-            </div>
-          </div>
+
+         {/* ---------- illustration ---------- */}
+
+<div className="flex w-full items-center justify-center">
+  <div className="hero-reveal hero-reveal-delay flex w-full justify-center">
+    <Image
+      src="/images/hero.webp"
+      alt="Zenoel"
+      width={900}
+      height={700}
+      priority
+      className="
+        h-auto
+        w-[90%]
+        max-w-[700px]
+        sm:w-[85%]
+        lg:w-[100%]
+        lg:max-w-[720px]
+        2xl:max-w-[900px]
+      "
+    />
+  </div>
+</div>
         </div>
       </div>
     </section>

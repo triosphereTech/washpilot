@@ -4,11 +4,6 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-import Invoice from "../public/images/features/InvoiceT.webp";
-import Booking from "../public/images/features/BookingT.webp";
-import Packages from "../public/images/features/PackagesT.webp";
-import Financial from "../public/images/features/FinancialT.webp";
-
 import {
   FaCashRegister,
   FaChartLine,
@@ -20,7 +15,7 @@ const features = [
   {
     title: "Multi-counter billing",
     body: "Run more than one billing counter at the same time.",
-    image: Invoice,
+    image: "/images/features/InvoiceT.webp",
     points: [
       "Each counter runs independently, no waiting",
       "Bills sync instantly across all counters",
@@ -31,7 +26,7 @@ const features = [
   {
     title: "Simple reports",
     body: "See sales, services, and GST in a few taps.",
-    image: Financial,
+    image: "/images/features/FinancialT.webp",
     points: [
       "Daily, weekly and monthly revenue at a glance",
       "Service-wise and staff-wise breakdowns",
@@ -42,7 +37,7 @@ const features = [
   {
     title: "Staff access",
     body: "Give each staff member only the tools they need.",
-    image: Booking,
+    image: "/images/features/BookingT.webp",
     points: [
       "Role-based login for owner, manager and staff",
       "Staff can't see billing or reports unless allowed",
@@ -53,7 +48,7 @@ const features = [
   {
     title: "Easy payments",
     body: "Take cash, UPI, or card and track pending payments.",
-    image: Packages,
+    image: "/images/features/PackagesT.webp",
     points: [
       "Payment method recorded on every invoice",
       "Pending dues flagged and followed up easily",
@@ -124,9 +119,7 @@ export default function FeaturesGrid() {
           variants={headingReveal}
           className="text-center"
         >
-          <span className="eyebrow 2xl:text-sm">
-            Features
-          </span>
+          <span className="eyebrow 2xl:text-sm">Features</span>
 
           <motion.h2
             variants={headingReveal}
@@ -162,8 +155,8 @@ export default function FeaturesGrid() {
               2xl:leading-relaxed
             "
           >
-            Details that only matter once you&apos;ve run a wash on a public
-            holiday with half the staff calling in.
+            Details that only matter once you&apos;ve run a busy automotive
+            operation on a public holiday with half the staff calling in.
           </motion.p>
         </motion.div>
 
@@ -205,29 +198,23 @@ export default function FeaturesGrid() {
                 p-6
                 transition
                 hover:bg-brand-tint
-
                 md:px-8
-
-                2xl:min-h-[430px]
                 2xl:rounded-[32px]
-                2xl:p-10
+                2xl:p-8
               "
             >
               <div
                 className="
                   grid
                   gap-6
-
                   lg:grid-cols-[1fr_220px]
                   lg:items-start
-
-                  2xl:grid-cols-[1fr_300px]
-                  2xl:gap-10
+                  2xl:gap-4
                 "
               >
                 {/* TEXT */}
 
-             <div className="text-center lg:text-left">
+                <div className="text-center lg:text-left">
                   {/* <span
                     className="
                     hidden lg:inline-flex
@@ -257,7 +244,7 @@ export default function FeaturesGrid() {
                       font-bold
                       text-ink
                       text-left
-                      2xl:mt-7
+
                       2xl:text-[1.65rem]
                       2xl:leading-tight
                     "
@@ -311,36 +298,38 @@ export default function FeaturesGrid() {
 
                 {/* IMAGE */}
 
-               <div
-  className="
-    relative
-    mx-auto
-    aspect-[4/3]
-    w-full
-    max-w-[320px]
-
-    2xl:max-w-[380px]
-  "
->
-  <Image
-    src={f.image}
-    alt={f.title}
-    fill
-    sizes="
-      (min-width: 1536px) 380px,
-      (min-width: 1024px) 320px,
-      50vw
+                  <div
+                    className="
+      relative
+      mx-auto
+      aspect-[4/3]
+      w-full
+      max-w-[320px]
+      2xl:flex
+      2xl:self-center
+      2xl:justify-center
+      2xl:max-w-[380px]
     "
-    className="
-      object-contain
-      object-bottom
-      transition-transform
-      duration-300
-      group-hover:scale-[1.02]
-    "
-  />
-</div>
-
+                  >
+                    <Image
+                      src={f.image}
+                      alt={f.title}
+                      fill
+                      sizes="
+        (min-width: 1536px) 380px,
+        (min-width: 1024px) 320px,
+        50vw
+      "
+                      className="
+        
+        object-contain
+        object-bottom
+        transition-transform
+        duration-300
+        group-hover:scale-[1.02]
+      "
+                    />
+                  </div>
               </div>
             </motion.article>
           ))}

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import HeroBg from "@/public/images/HeroBg.webp";
 
 const empty = {
   name: "",
@@ -31,6 +30,7 @@ const reveal = {
 
 export default function ContactForm() {
   const [values, setValues] = useState(empty);
+  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
 
@@ -69,6 +69,10 @@ export default function ContactForm() {
       next.business = "Enter your business name.";
     }
 
+    if (!consent) {
+      next.consent = "Please tick the box to continue.";
+    }
+
     return next;
   };
 
@@ -96,6 +100,7 @@ export default function ContactForm() {
 
       setStatus("sent");
       setValues(empty);
+      setConsent(false);
     } catch {
       setStatus("error");
     }
@@ -129,10 +134,11 @@ export default function ContactForm() {
     bg-no-repeat
   "
   style={{
-    backgroundImage: `url(${HeroBg.src})`,
+    backgroundImage: "url('/images/HeroBg.webp')",
   }}
   aria-hidden="true"
 />
+
 
       <div
         className="
@@ -178,9 +184,10 @@ export default function ContactForm() {
                 h-section
 text-center lg:text-left
 font-semibold
+                leading-[1.16]
                 2xl:max-w-2xl
                 2xl:text-[4.25rem]
-                2xl:leading-[1.08]
+                2xl:leading-[1.14]
               "
             >
               See it running
@@ -424,7 +431,7 @@ font-semibold
     grid
     gap-5
 
-    sm:grid-cols-2
+    sm:grid-cols-[1.25fr_0.75fr]
 
     2xl:gap-7
   "
@@ -448,10 +455,10 @@ font-semibold
       className="
         mt-2
         grid
-        grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)]
+        grid-cols-[minmax(0,8rem)_minmax(0,1fr)]
         gap-2
 
-        2xl:grid-cols-[minmax(0,9rem)_minmax(0,1fr)]
+        2xl:grid-cols-[minmax(0,10.75rem)_minmax(0,1fr)]
       "
     >
       <select
@@ -461,12 +468,12 @@ font-semibold
         className={`
           ${field}
           min-w-0
-          px-3
+          px-1  
           2xl:px-4
         `}
       >
         <option value="+91">India (+91)</option>
-        <option value="+971">UAE (+971)</option>
+        <option value="+971">Canada (+1)</option>
         <option value="+44">UK (+44)</option>
         <option value="+1">US (+1)</option>
       </select>
@@ -555,6 +562,54 @@ font-semibold
                   )}
                 </div>
 
+                {/* CONSENT */}
+
+                <div>
+                  <label
+                    htmlFor="consent"
+                    className="
+                      flex
+                      cursor-pointer
+                      items-start
+                      gap-3
+                      text-sm
+                      leading-relaxed
+                      text-ink
+
+                      2xl:text-base
+                    "
+                  >
+                    <input
+                      id="consent"
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => {
+                        setConsent(e.target.checked);
+                        setErrors((p) => ({ ...p, consent: "" }));
+                      }}
+                      required
+                      aria-invalid={Boolean(errors.consent)}
+                      aria-describedby={
+                        errors.consent ? "consent-error" : undefined
+                      }
+                      className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-brand 2xl:h-5 2xl:w-5"
+                    />
+                    <span>
+                      I agree to the processing of my personal data for the
+                      purpose of responding to my enquiry.
+                    </span>
+                  </label>
+
+                  {errors.consent && (
+                    <p
+                      id="consent-error"
+                      className="mt-1.5 text-xs text-rose-600 2xl:text-sm"
+                    >
+                      {errors.consent}
+                    </p>
+                  )}
+                </div>
+
                 {/* SUBMIT */}
 
                 <button
@@ -596,10 +651,10 @@ font-semibold
                     2xl:leading-6
                   "
                 >
-                  By sending this you agree to hear from WashPilot about your
+                  By sending this you agree to hear from Zenoel about your
                   demo. See our{" "}
                   <a
-                    href="#privacy"
+                    href="/privacy-policy"
                     className="font-medium text-brand underline"
                   >
                     privacy policy

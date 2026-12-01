@@ -1,4 +1,4 @@
-# WashPilot — marketing website
+# Zenoel — marketing website
 
 Next.js 14 (App Router) + Tailwind CSS. All components are `.jsx`.
 

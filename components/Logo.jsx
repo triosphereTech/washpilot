@@ -10,7 +10,7 @@ export default function Logo({ tone = "dark", size = "md" }) {
         }`}
         aria-hidden="true"
       >
-        {/* Droplet + speed line: the "wash" and the "pilot" */}
+        {/* Droplet + speed line brand mark */}
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
           <path
             d="M12 3.2c3.1 3.6 5.2 6.5 5.2 9.1A5.2 5.2 0 0 1 12 17.5a5.2 5.2 0 0 1-5.2-5.2c0-2.6 2.1-5.5 5.2-9.1Z"
@@ -29,7 +29,7 @@ export default function Logo({ tone = "dark", size = "md" }) {
           light ? "text-white" : "text-ink"
         }`}
       >
-        Wash<span className={light ? "text-brand-soft" : "text-brand"}>Pilot</span>
+        Zeno<span className={light ? "text-brand-soft" : "text-brand"}>el</span>
       </span>
     </span>
   );

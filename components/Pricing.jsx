@@ -168,8 +168,8 @@ export default function Pricing() {
               2xl:leading-relaxed
             "
           >
-            Start with Basic if you run one wash. Move to Advanced when you
-            add packages, branches or a team you need to control.
+            Start with Basic for one location. Move to Advanced when you add
+            packages, branches or a team you need to control.
           </p>
         </motion.div>
 

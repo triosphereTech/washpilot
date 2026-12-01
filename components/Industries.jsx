@@ -16,7 +16,6 @@ import {
   FaNetworkWired,
 } from "react-icons/fa6";
 
-import HeroBg from "@/public/images/HeroBg.webp";
 
 const groups = [
   [
@@ -423,8 +422,9 @@ export default function Industries() {
           lg:min-h-[430px]
         "
         style={{
-          backgroundImage: `url(${HeroBg.src})`,
-        }}
+  backgroundImage: "url('/images/HeroBg.webp')",
+}}
+
       >
         <div
           className="
@@ -502,7 +502,7 @@ export default function Industries() {
               </span>
 
               <span className="mt-3 block">
-                kind of car wash
+                automotive business
               </span>
             </motion.h2>
 

@@ -1,10 +1,7 @@
 
 "use client";
 
-import ZenoelWhite from "../public/images/Brand/Zenoel_White.webp";
-import Image from "next/image";
-import HeroBg from "@/public/images/HeroBg.webp";
-
+import Link from "next/link";
 import {
   FaLinkedinIn,
   FaInstagram,
@@ -43,7 +40,7 @@ const offices = [
   {
     country: "India",
     address: "Ahmedabad, Gujarat - 380009",
-    phone: "+91 63514-96499",
+    phone: "+91 7990-442127",
     email: "info@zenoel.com",
   },
   {
@@ -67,12 +64,9 @@ const offices = [
 ];
 
 const legal = [
-  "Privacy",
-  "Compliance",
-  "Terms",
-  "Cancellation & Refund",
-  "Escalation Matrix",
-  "Security",
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/termsandconditions" },
+  { label: "Security" },
 ];
 
 export default function Footer() {
@@ -96,9 +90,10 @@ export default function Footer() {
         sm:py-7
         2xl:py-8
       "
-      style={{
-        backgroundImage: `url(${HeroBg.src})`,
-      }}
+     style={{
+  backgroundImage: "url('/images/HeroBg.webp')",
+}}
+
     >
       <div className="shell">
 
@@ -113,20 +108,25 @@ export default function Footer() {
             justify-between
           "
         >
-          {/* LOGO */}
-
-          <div>
-            <Image
-              src={ZenoelWhite}
-              alt="Zenoel Logo"
-              className="
-                h-12
-                w-auto
-
-                2xl:h-10
-              "
-            />
-          </div>
+        {/* LOGO — MOBILE ONLY */}
+<a
+  href="/"
+  className="
+   
+    flex
+    items-center
+  "
+>
+  <img
+    src="/images/Brand/Zenoel_White.webp"
+    alt="Zenoel"
+    className="
+      h-8
+      w-auto
+      sm:h-11
+    "
+  />
+</a>
 
           {/* SOCIAL ICONS */}
 
@@ -403,25 +403,33 @@ export default function Footer() {
           <p className="inline">
             COPYRIGHT © {new Date().getFullYear()} - Zenoel
           </p>
+          <br />
 
           <span className="hidden lg:inline">
             •
           </span>
 
           <span className="inline">
-            {legal.map((item, index) => (
-              <span key={item}>
-                {index > 0 && (
-                  <span className="mx-1.5 text-white/60">
-                    •
-                  </span>
-                )}
+           {legal.map((item, index) => (
+  <span key={item.label}>
+    {index > 0 && (
+      <span className="mx-1.5 text-white/60">
+        •
+      </span>
+    )}
 
-                <a href="#" className="transition-opacity hover:opacity-70">
-                  {item}
-                </a>
-              </span>
-            ))}
+    {item.href ? (
+      <Link
+        href={item.href}
+        className="transition-opacity hover:opacity-70"
+      >
+        {item.label}
+      </Link>
+    ) : (
+      <span>{item.label}</span>
+    )}
+  </span>
+))}
           </span>
         </div>
       </div>

@@ -164,12 +164,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      {" "}
-      <Navbar /> <body className="font-body antialiased">
-        {" "}
-        {children}{" "}
-      </body>{" "}
-      <Footer />{" "}
+      <body className="font-body antialiased">
+        <Navbar />
+
+        {children}
+
+        <Footer />
+      </body>
     </html>
   );
 }

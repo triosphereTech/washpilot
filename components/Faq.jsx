@@ -6,16 +6,16 @@ import { FaArrowRight } from "react-icons/fa6";
 
 const faqs = [
   {
-    q: "Do I need internet to bill a customer?",
-    a: "No. You can still make bills when the internet is not working. Your bills are saved and sync when the internet comes back.",
+    q: "Can I offer membership or subscription packages?",
+    a: "Yes. Zenoel supports recurring membership plans — weekly, monthly, or custom — so your loyal customers can subscribe to a package and you get predictable, recurring revenue.",
   },
   {
-    q: "Can WashPilot make GST bills?",
-    a: "Yes. WashPilot can add GST to your bills and show CGST and SGST. You can also turn GST off if your business does not use it.",
+    q: "Can Zenoel make GST bills?",
+    a: "Yes. Zenoel can add GST to your bills and show CGST and SGST. You can also turn GST off if your business does not use it.",
   },
   {
-    q: "Can I manage more than one wash centre?",
-    a: "Yes. With the Advanced plan, you can manage multiple wash centres. You can see each centre separately or check all of them from one dashboard.",
+    q: "⁠How do I track which services are most popular or most profitable?",
+    a: "Zenoel's analytics dashboard shows you service-wise revenue, booking trends, peak hours, and staff performance — so you can make smarter decisions about pricing and operations.",
   },
   {
     q: "How do wash packages work?",
@@ -26,8 +26,8 @@ const faqs = [
     a: "Yes. You can choose what each staff member can see and use. For example, your billing staff can make bills without seeing your business reports or bank details.",
   },
   {
-    q: "How do I set up WashPilot?",
-    a: "We help you add your services, prices, and customers. We also show your team how to use WashPilot. Most car washes can start using it on the same day.",
+    q: "How do I set up Zenoel?",
+    a: "We help you add your services, prices, and customers. We also show your team how to use Zenoel. Most automotive businesses can start using it on the same day.",
   },
 ];
 
@@ -127,7 +127,7 @@ export default function Faq() {
           >
             Questions about
             <br />
-            WashPilot
+            Zenoel
           </h2>
 
           <p
@@ -141,7 +141,7 @@ export default function Faq() {
               2xl:leading-relaxed
             "
           >
-            Have a question about WashPilot? Here are some simple answers to
+            Have a question about Zenoel? Here are some simple answers to
             the questions we hear most often.
           </p>
 
@@ -191,7 +191,7 @@ export default function Faq() {
               "
             >
               Talk to our team and we&apos;ll help you understand how
-              WashPilot can work for your car wash.
+              Zenoel can work for your automotive business.
             </p>
 
             <a

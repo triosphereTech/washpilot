@@ -2,17 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  GstMock,
-  BookingMock,
-  PackageMock,
-  FinanceMock,
-} from "./MockPanel";
 import Image from "next/image"; 
-import One from "../public/images/Strengths/One.png";
-import Two from "../public/images/Strengths/Two.png";
-import Three from "../public/images/Strengths/Three.png";
-import Four from "../public/images/Strengths/Four.png";
 
 const spotlights = [
   {
@@ -23,7 +13,7 @@ const spotlights = [
       "Assign staff per job and track who did what",
       "Walk-ins added in seconds, no slot juggling",
     ],
-    image: One,
+    image: "/images/Strengths/One.png",
     flip: false,
   },
   {
@@ -34,29 +24,29 @@ const spotlights = [
       "Share or print the invoice as a PDF",
       "GSTR-ready summaries for your accountant",
     ],
-    image: Two,
+    image: "/images/Strengths/Two.png",
     flip: true,
   },
   {
     title: "Turn one-time visits into regulars",
-    body: "Sell monthly wash plans and detailing bundles, then let the app track every visit. Redeeming a package at the counter takes one tap and keeps your records clean.",
+    body: "Sell monthly wash plans and detailing bundles, then let the app track every visit.",
     points: [
       "Wash credits deducted automatically on redemption",
       "Expiry dates and balances visible to the counter",
       "Customer history with vehicles and lifetime spend",
     ],
-    image: Four,
+    image: "/images/Strengths/Four.png",
     flip: false,
   },
   {
     title: "Money in, money out, in one place",
-    body: "Collect by cash, UPI or card linked to the right bank account, log daily expenses, and read your profit - no spreadsheet, no export needed.",
+    body: "Collect by cash, UPI or card linked to the right bank account, log daily expenses, and read your profit.",
     points: [
       "Payment split by method and bank account",
       "Expenses, salaries and supplies tracked daily",
       "Profit and loss ready whenever you open the app",
     ],
-    image: Three,
+    image: "/images/Strengths/Three.png",
     flip: true,
   },
 ];
@@ -203,12 +193,14 @@ export default function FeatureSpotlights() {
                   `}
                 >
                  <div className="w-full 2xl:max-w-[760px]">
-  <Image
-    src={image}
-    alt={title}
-    className="h-auto w-full object-contain"
-    priority={index === 0}
-  />
+ <Image
+  src={image}
+  alt={title}
+  width={1200}
+  height={900}
+  priority={index === 0}
+  className="h-auto w-full object-contain"
+/>
 </div>
                 </motion.div>
 

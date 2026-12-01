@@ -136,7 +136,7 @@ export default function Navbar() {
 
 <a
   href="/"
-  aria-label="WashPilot home"
+  aria-label="Zenoel home"
   onClick={closeMenu}
   className="
     shrink-0
@@ -146,7 +146,7 @@ export default function Navbar() {
 >
   <img
     src={scrolled ? ZenoelBlue.src : ZenoelWhite.src}
-    alt="WashPilot"
+    alt="Zenoel"
     className="
       h-auto
       w-[140px]
@@ -198,7 +198,7 @@ export default function Navbar() {
             ))}
 
             <a
-              href="#demo"
+              href="/#demo"
               className={`
                 ${
                   scrolled
@@ -388,13 +388,13 @@ export default function Navbar() {
 
       <a
         href="#top"
-        aria-label="WashPilot home"
+        aria-label="Zenoel home"
         onClick={closeMenu}
         className="shrink-0"
       >
         <img
           src={ZenoelBlue.src}
-          alt="WashPilot"
+          alt="Zenoel"
           className="
             h-auto
             w-[136px]
@@ -582,7 +582,7 @@ export default function Navbar() {
       </p>
 
       <a
-        href="#demo"
+        href="/#demo"
         onClick={closeMenu}
         className="
           inline-flex
