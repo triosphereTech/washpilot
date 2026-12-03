@@ -66,6 +66,7 @@ const offices = [
 const legal = [
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/termsandconditions" },
+  { label: "Delete Account", href: "/delete-account" },
   { label: "Security" },
 ];
 

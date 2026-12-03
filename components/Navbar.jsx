@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import ZenoelBlue from "../public/images/Brand/Zenoel_Blue.webp";
 import ZenoelWhite from "../public/images/Brand/Zenoel_White.webp";
@@ -43,6 +44,9 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const useLightHeader =
+    scrolled || pathname === "/delete-account" || pathname === "/delete-account/";
 
   useEffect(() => {
     const onScroll = () => {
@@ -108,7 +112,7 @@ export default function Navbar() {
           duration-300
 
           ${
-            scrolled
+            useLightHeader
               ? "border-b border-brand-wash bg-white/95 backdrop-blur"
               : "border-b border-transparent bg-transparent"
           }
@@ -145,7 +149,7 @@ export default function Navbar() {
   "
 >
   <img
-    src={scrolled ? ZenoelBlue.src : ZenoelWhite.src}
+    src={useLightHeader ? ZenoelBlue.src : ZenoelWhite.src}
     alt="Zenoel"
     className="
       h-auto
@@ -187,7 +191,7 @@ export default function Navbar() {
                   2xl:text-[17px]
 
                   ${
-                    scrolled
+                    useLightHeader
                       ? "text-slate-body hover:text-brand"
                       : "text-white/85 hover:text-white"
                   }
@@ -201,7 +205,7 @@ export default function Navbar() {
               href="/#demo"
               className={`
                 ${
-                  scrolled
+                  useLightHeader
                     ? "btn-primary"
                     : "btn-ghost"
                 }
@@ -243,7 +247,7 @@ export default function Navbar() {
               ${
                 open
                   ? "bg-[#2C4A8A] text-white"
-                  : scrolled
+                  : useLightHeader
                     ? "text-brand"
                     : "text-white"
               }
