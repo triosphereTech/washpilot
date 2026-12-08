@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-<<<<<<< Updated upstream
 import { usePathname } from "next/navigation";
-=======
 import Link from "next/link";
->>>>>>> Stashed changes
 import Logo from "./Logo";
 import ZenoelBlue from "../public/images/Brand/Zenoel_Blue.webp";
 import ZenoelWhite from "../public/images/Brand/Zenoel_White.webp";
