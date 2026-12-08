@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+<<<<<<< Updated upstream
 import { usePathname } from "next/navigation";
+=======
+import Link from "next/link";
+>>>>>>> Stashed changes
 import Logo from "./Logo";
 import ZenoelBlue from "../public/images/Brand/Zenoel_Blue.webp";
 import ZenoelWhite from "../public/images/Brand/Zenoel_White.webp";
@@ -11,6 +15,7 @@ import {
   FaTags,
   FaCircleQuestion,
   FaArrowRight,
+  FaEnvelope,
 } from "react-icons/fa6";
 
 const links = [
@@ -38,6 +43,10 @@ const links = [
     label: "FAQs",
     href: "/#faqs",
     icon: FaCircleQuestion,
+  },  {
+    label: "Contact",
+    href: "/contact",
+    icon: FaEnvelope,
   },
 ];
 
@@ -138,7 +147,7 @@ export default function Navbar() {
 
   {/* LOGO */}
 
-<a
+<Link
   href="/"
   aria-label="Zenoel home"
   onClick={closeMenu}
@@ -160,7 +169,7 @@ export default function Navbar() {
       2xl:w-[130px]
     "
   />
-</a>
+</Link>
 
 
           {/* =================================================
@@ -180,7 +189,7 @@ export default function Navbar() {
             "
           >
             {links.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className={`
@@ -198,10 +207,10 @@ export default function Navbar() {
                 `}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
 
-            <a
+            <Link
               href="/#demo"
               className={`
                 ${
@@ -217,7 +226,7 @@ export default function Navbar() {
               `}
             >
               Book a free demo
-            </a>
+            </Link>
           </div>
 
           {/* =================================================
@@ -477,7 +486,7 @@ export default function Navbar() {
 
     <nav className="flex flex-col">
       {links.map((link, index) => (
-        <a
+        <Link
           key={link.href}
           href={link.href}
           onClick={closeMenu}
@@ -535,7 +544,7 @@ export default function Navbar() {
           >
             ›
           </span>
-        </a>
+        </Link>
       ))}
     </nav>
 
@@ -585,7 +594,7 @@ export default function Navbar() {
         Get in touch with our team to clarify your queries
       </p>
 
-      <a
+      <Link
         href="/#demo"
         onClick={closeMenu}
         className="
@@ -609,7 +618,7 @@ export default function Navbar() {
         "
       >
         Book a free demo
-      </a>
+      </Link>
     </div>
   </div>
 </div>

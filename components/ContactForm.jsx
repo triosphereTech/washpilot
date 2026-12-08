@@ -10,7 +10,10 @@ const empty = {
   phone: "",
   city: "",
   business: "",
+  message: "",
 };
+
+const WEB3FORMS_KEY = "163b0748-fd1e-4365-a0a4-e1ea79d686d8";
 
 const reveal = {
   hidden: {
@@ -28,9 +31,23 @@ const reveal = {
   },
 };
 
-export default function ContactForm() {
+export default function ContactForm({
+  id = "demo",
+  showMessage = false,
+  title = (
+    <>
+      See it running
+      <br />
+      on your own bay
+    </>
+  ),
+  intro = "Book a walkthrough and we'll set up your services, prices and packages during the call — bring your current price list.",
+  submitLabel = "Book my demo",
+  subject = "New demo request — Zenoel website",
+}) {
   const [values, setValues] = useState(empty);
   const [consent, setConsent] = useState(false);
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
 
@@ -86,16 +103,33 @@ export default function ContactForm() {
     setStatus("sending");
 
     try {
-      const res = await fetch("/api/demo", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject,
+          from_name: "Zenoel Website",
+          replyto: values.email,
+          name: values.name,
+          email: values.email,
+          phone: `${values.code} ${values.phone}`,
+          city: values.city,
+          business: values.business,
+          message: values.message || "-",
+          consent: "Agreed to data processing for responding to enquiry",
+          page: typeof window !== "undefined" ? window.location.pathname : "",
+          botcheck: botcheck,
+        }),
       });
 
-      if (!res.ok) {
-        throw new Error("Request failed");
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Request failed");
       }
 
       setStatus("sent");
@@ -111,7 +145,7 @@ export default function ContactForm() {
 
   return (
     <section
-      id="demo"
+      id={id}
       className="
         relative
         pt-8
@@ -190,9 +224,7 @@ font-semibold
                 2xl:leading-[1.14]
               "
             >
-              See it running
-              <br />
-              on your own bay
+              {title}
             </h2>
 
             <p
@@ -207,8 +239,7 @@ font-semibold
                 2xl:leading-relaxed
               "
             >
-              Book a walkthrough and we&apos;ll set up your services, prices
-              and packages during the call — bring your current price list.
+              {intro}
             </p>
 
             {/* <ul
@@ -562,6 +593,48 @@ font-semibold
                   )}
                 </div>
 
+                {/* MESSAGE (optional) */}
+
+                {showMessage && (
+                  <div>
+                    <label
+                      htmlFor="message"
+                      className="
+                        block
+                        text-sm
+                        font-medium
+                        text-ink
+
+                        2xl:text-base
+                      "
+                    >
+                      Message
+                    </label>
+
+                    <textarea
+                      id="message"
+                      rows={4}
+                      value={values.message}
+                      onChange={update("message")}
+                      className={`${field} mt-2 resize-y`}
+                      placeholder="Tell us a little about your business or what you'd like to know."
+                    />
+                  </div>
+                )}
+
+                {/* HONEYPOT (spam protection, hidden from people) */}
+
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
                 {/* CONSENT */}
 
                 <div>
@@ -627,7 +700,7 @@ font-semibold
                 >
                   {status === "sending"
                     ? "Sending…"
-                    : "Book my demo"}
+                    : submitLabel}
                 </button>
 
                 {/* ERROR */}

@@ -110,7 +110,7 @@ export default function Footer() {
           "
         >
         {/* LOGO — MOBILE ONLY */}
-<a
+<Link
   href="/"
   className="
    
@@ -127,7 +127,7 @@ export default function Footer() {
       sm:h-11
     "
   />
-</a>
+</Link>
 
           {/* SOCIAL ICONS */}
 
