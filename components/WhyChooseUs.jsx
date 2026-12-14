@@ -183,6 +183,8 @@ export default function WhyChooseUs() {
 
             2xl:mt-20
             2xl:gap-16
+
+            tablet:grid-cols-2
           "
         >
           {reasons.map((r, index) => (

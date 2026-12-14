@@ -50,5 +50,16 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Large portrait tablets only (Surface Pro 10: 960px, iPad Pro 13: 1032px).
+    // Excludes phones, iPad mini (768px / 1024px landscape) and laptops.
+    // A variant rather than a `screens` entry, because a raw screen would
+    // disable the max-[…] variants used elsewhere. The doubled `&&`
+    // lets it override sm:/lg: utilities, which are emitted later.
+    ({ addVariant }) =>
+      addVariant(
+        "tablet",
+        "@media (min-width: 900px) and (max-width: 1100px) and (orientation: portrait) { && }"
+      ),
+  ],
 };

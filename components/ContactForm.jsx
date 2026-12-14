@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { FaHeadset, FaPhone, FaEnvelope, FaGlobe } from "react-icons/fa6";
 
 const empty = {
   name: "",
@@ -216,7 +217,7 @@ export default function ContactForm({
             <h2
               className="
                 h-section
-text-center lg:text-left
+mx-auto text-center lg:text-center 2xl:mx-0 2xl:text-left
 font-semibold
                 leading-[1.16]
                 2xl:max-w-2xl
@@ -232,7 +233,7 @@ font-semibold
                 lede
                 mt-5
                 max-w-md
-                text-center lg:text-left
+                mx-auto text-center lg:text-center 2xl:mx-0 2xl:text-left
                 2xl:mt-7
                 2xl:max-w-xl
                 2xl:text-lg
@@ -241,6 +242,28 @@ font-semibold
             >
               {intro}
             </p>
+
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-10">
+              {[
+                { icon: FaHeadset, title: "24×7 support", detail: "Here whenever you need us" },
+                { icon: FaPhone, title: "Call us directly", detail: "+91 7990-442127", href: "tel:+917990442127" },
+                { icon: FaEnvelope, title: "Connect by mail", detail: "info@zenoel.com", href: "mailto:info@zenoel.com" },
+                { icon: FaGlobe, title: "Global reach", detail: "Teams across four locations" },
+              ].map(({ icon: Icon, title: cardTitle, detail, href }) => {
+                const Card = href ? "a" : "div";
+                return (
+                  <Card
+                    key={cardTitle}
+                    href={href}
+                    className="rounded-2xl border border-brand-wash bg-white p-4 text-center shadow-sm transition-shadow hover:shadow-md sm:p-5 lg:text-left"
+                  >
+                    <Icon className="mx-auto mb-3 h-5 w-5 text-brand lg:mx-0" aria-hidden="true" />
+                    <h3 className="text-sm font-bold text-ink sm:text-base">{cardTitle}</h3>
+                    <p className="mt-1 break-words text-xs leading-relaxed text-slate-body sm:text-sm">{detail}</p>
+                  </Card>
+                );
+              })}
+            </div>
 
             {/* <ul
               className="

@@ -29,11 +29,14 @@ export default function Hero() {
             lg:grid-cols-2
             lg:gap-8
             2xl:gap-16
+            tablet:w-full
+            tablet:grid-cols-1
+            tablet:gap-14
           "
         >
           {/* ---------- copy ---------- */}
 
-          <div className="hero-reveal text-center lg:text-left">
+          <div className="hero-reveal text-center lg:text-left tablet:text-center">
             <h1
               className="
                 mx-auto
@@ -48,6 +51,9 @@ export default function Hero() {
                 2xl:max-w-2xl
                 2xl:text-[4.25rem]
                 2xl:leading-[1.08]
+                tablet:mx-auto
+                tablet:max-w-3xl
+                tablet:text-[3.5rem]
               "
             >
               All-in-One Automotive Business Management Software
@@ -67,6 +73,9 @@ export default function Hero() {
                 2xl:mt-8
                 2xl:max-w-2xl
                 2xl:text-lg
+                tablet:mx-auto
+                tablet:mt-6
+                tablet:text-base
               "
             >
               Manage bookings, billing, customers, staff, and daily operations
@@ -85,6 +94,7 @@ export default function Hero() {
                 text-lg
 
                 lg:!mx-0
+                tablet:!mx-auto
 
                 2xl:mt-10
                 2xl:px-8
